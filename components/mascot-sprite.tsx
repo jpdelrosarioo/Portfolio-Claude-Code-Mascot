@@ -1,9 +1,9 @@
 import type { Emote, Mood } from "@/lib/mood";
 import type { Pose } from "@/lib/roam";
 
-const BODY = "#D97757"; // Claude coral
-const INK = "#141414";
-const LEGS = [4, 6, 9, 11];
+const BODY = "#DD7757"; // ClaudeAI terracotta
+const INK = "#000000";
+const LEGS = [3, 5, 10, 12]; // Paired left/right legs with central gap
 
 /** A pixel picture drawn from rows of text ("#" is a filled pixel). */
 function Pixels({ rows, color, className, size }: { rows: string[]; color: string; className?: string; size: number }) {
@@ -67,7 +67,7 @@ export function MascotSprite({
 }) {
   const asleep = pose === "sleep";
   const drowsy = mood === "sleepy" && !asleep;
-  const happyEyes = !asleep && (mood === "happy" || mood === "proud");
+  const happyEyes = !asleep && (mood === "happy" || mood === "proud" || pose === "wave");
   const bigEyes = !asleep && mood === "excited";
   const brows = !asleep && (mood === "sad" || mood === "worried");
   const sits = pose === "sit" || asleep;
@@ -77,7 +77,17 @@ export function MascotSprite({
   const smile = !asleep && mouth === 0 && (mood === "happy" || mood === "excited" || mood === "proud");
   const frown = !asleep && mouth === 0 && (mood === "sad" || mood === "worried");
 
-  const bodyClass = walks ? "mascot-walk-bob" : pose === "dance" ? "mascot-dance-body" : asleep ? "mascot-bob mascot-slow" : hops ? undefined : "mascot-bob";
+  const bodyClass = walks
+    ? "mascot-walk-bob"
+    : pose === "dance"
+      ? "mascot-dance-body"
+      : hops
+        ? "mascot-hop-body"
+        : asleep
+          ? "mascot-bob mascot-slow"
+          : mouth > 0
+            ? "mascot-talk-bob"
+            : "mascot-lean";
 
   return (
     <span className="relative block" style={{ width: 40, height: 35 }} data-shine={radiant ? "on" : "off"}>
@@ -91,66 +101,95 @@ export function MascotSprite({
       ))}
       <span className="block" style={{ transform: face === -1 ? "scaleX(-1)" : undefined }}>
         <svg viewBox="0 0 16 14" shapeRendering="crispEdges" aria-hidden className="mascot-figure block h-[35px] w-10 overflow-visible">
-          {/* legs: dangling and swinging when it sits, straight when it stands, stepping when it walks, tucked up when it hops */}
+          {/* subtle ground shadow when hopping */}
+          {hops && <rect x="4" y="13" width="8" height="1" fill="currentColor" opacity="0.16" />}
+
+          {/* legs: 4 paired legs (left pair + gap + right pair), hip-pivoted when walking */}
           {LEGS.map((x, i) =>
             sits ? (
-              <rect key={x} className={asleep ? undefined : `mascot-leg${i % 2 ? " mascot-leg-alt" : ""}`} x={x} y="9" width="1" height="4" fill={BODY} />
+              <rect
+                key={x}
+                className={asleep ? undefined : `mascot-leg${i % 2 ? " mascot-leg-alt" : ""}`}
+                x={x}
+                y="9"
+                width="1"
+                height="4"
+                fill={BODY}
+              />
             ) : hops ? (
               <rect key={x} x={x} y="9" width="1" height="2" fill={BODY} />
             ) : (
-              <g key={x} className={walks ? (i % 2 ? "mascot-step-b" : "mascot-step-a") : undefined}>
+              <g key={x} className={walks ? (i % 2 ? "mascot-hip-b" : "mascot-hip-a") : undefined}>
                 <rect x={x} y="9" width="1" height="4" fill={BODY} />
-                <rect x={x} y="13" width="2" height="1" fill={BODY} />
               </g>
             ),
           )}
-          <g className={bodyClass}>
-            <rect x="3" y="2" width="10" height="7" fill={BODY} />
-            {/* arms: down, raised when it hops, waving, dancing */}
-            <rect className={pose === "dance" ? "mascot-dance-arm" : undefined} x="1" y={hops ? 3 : 5} width="2" height="2" fill={BODY} />
-            <rect className={pose === "wave" ? "mascot-wave" : pose === "dance" ? "mascot-dance-arm mascot-dance-alt" : undefined} x="13" y={hops ? 3 : 5} width="2" height="2" fill={BODY} />
 
-            {/* eyes */}
-            {asleep ? (
-              <>
-                <rect x="4" y="5" width="3" height="1" fill={INK} />
-                <rect x="9" y="5" width="3" height="1" fill={INK} />
-              </>
-            ) : happyEyes ? (
-              <>
-                <rect x="4" y="5" width="1" height="1" fill={INK} />
-                <rect x="5" y="4" width="1" height="1" fill={INK} />
-                <rect x="6" y="5" width="1" height="1" fill={INK} />
-                <rect x="9" y="5" width="1" height="1" fill={INK} />
-                <rect x="10" y="4" width="1" height="1" fill={INK} />
-                <rect x="11" y="5" width="1" height="1" fill={INK} />
-              </>
-            ) : bigEyes ? (
-              <>
-                <rect x="5" y="3" width="1" height="3" fill={INK} />
-                <rect x="10" y="3" width="1" height="3" fill={INK} />
-                <rect x="5" y="3" width="1" height="1" fill="#fff" />
-                <rect x="10" y="3" width="1" height="1" fill="#fff" />
-              </>
-            ) : drowsy ? (
-              <>
-                <rect x="5" y="5" width="1" height="1" fill={INK} />
-                <rect x="10" y="5" width="1" height="1" fill={INK} />
-              </>
-            ) : (
-              <>
-                <rect className="mascot-eye" x="5" y={brows ? 5 : 4} width="1" height="2" fill={INK} />
-                <rect className="mascot-eye" x="10" y={brows ? 5 : 4} width="1" height="2" fill={INK} />
-              </>
-            )}
-            {brows && (
-              <>
-                <rect x="4" y="4" width="1" height="1" fill={INK} />
-                <rect x="5" y="3" width="1" height="1" fill={INK} />
-                <rect x="11" y="4" width="1" height="1" fill={INK} />
-                <rect x="10" y="3" width="1" height="1" fill={INK} />
-              </>
-            )}
+          <g className={bodyClass}>
+            {/* clean flat rectangular body */}
+            <rect x="3" y="2" width="10" height="7" fill={BODY} />
+
+            {/* chunky side arms/hands */}
+            <rect
+              className={pose === "dance" ? "mascot-dance-arm" : walks ? "mascot-walk-arm" : undefined}
+              x="1"
+              y={hops ? 2 : 5}
+              width="2"
+              height="3"
+              fill={BODY}
+            />
+            <rect
+              className={pose === "wave" ? "mascot-wave" : pose === "dance" ? "mascot-dance-arm mascot-dance-alt" : walks ? "mascot-walk-arm-alt" : undefined}
+              x="13"
+              y={hops || pose === "wave" ? 2 : 5}
+              width="2"
+              height="3"
+              fill={BODY}
+            />
+
+            {/* pure black wide-set pixel eyes (with subtle horizontal look shift during idle lean) */}
+            <g className={!asleep && !walks && pose !== "dance" && !hops ? "mascot-eyes-look" : undefined}>
+              {asleep ? (
+                <>
+                  <rect x="4" y="5" width="3" height="1" fill={INK} />
+                  <rect x="9" y="5" width="3" height="1" fill={INK} />
+                </>
+              ) : happyEyes ? (
+                <>
+                  <rect x="4" y="5" width="1" height="1" fill={INK} />
+                  <rect x="5" y="4" width="1" height="1" fill={INK} />
+                  <rect x="6" y="5" width="1" height="1" fill={INK} />
+                  <rect x="9" y="5" width="1" height="1" fill={INK} />
+                  <rect x="10" y="4" width="1" height="1" fill={INK} />
+                  <rect x="11" y="5" width="1" height="1" fill={INK} />
+                </>
+              ) : bigEyes ? (
+                <>
+                  <rect x="4" y="3" width="1" height="3" fill={INK} />
+                  <rect x="11" y="3" width="1" height="3" fill={INK} />
+                  <rect x="4" y="3" width="1" height="1" fill="#fff" />
+                  <rect x="11" y="3" width="1" height="1" fill="#fff" />
+                </>
+              ) : drowsy ? (
+                <>
+                  <rect x="4" y="5" width="1" height="1" fill={INK} />
+                  <rect x="11" y="5" width="1" height="1" fill={INK} />
+                </>
+              ) : (
+                <>
+                  <rect className="mascot-eye" x="4" y={brows ? 5 : 4} width="1" height="2" fill={INK} />
+                  <rect className="mascot-eye" x="11" y={brows ? 5 : 4} width="1" height="2" fill={INK} />
+                </>
+              )}
+              {brows && (
+                <>
+                  <rect x="3" y="4" width="1" height="1" fill={INK} />
+                  <rect x="4" y="3" width="1" height="1" fill={INK} />
+                  <rect x="12" y="4" width="1" height="1" fill={INK} />
+                  <rect x="11" y="3" width="1" height="1" fill={INK} />
+                </>
+              )}
+            </g>
 
             {/* mouth: the words it says (mouth 1, 2), otherwise how it feels */}
             {!asleep && mouth === 1 && <rect x="7" y="7" width="2" height="1" fill={INK} />}

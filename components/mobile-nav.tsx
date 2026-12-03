@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ask, navItems, site, tour } from "@/data/site";
+import { navItems, site } from "@/data/site";
 import { HeartButton } from "./heart-button";
 import { Icon } from "./icons";
+import { SocialIcon, socialNameFor } from "./social-icon";
 import { ThemeCycle, ThemeSwitch } from "./theme-switch";
 
 const textBtn =
@@ -123,13 +124,10 @@ export function MobileNav() {
                     href={`/#${item.id}`}
                     onClick={close}
                     style={{ animationDelay: `${50 + i * 50}ms` }}
-                    className={`flex items-baseline gap-4 border-b border-g200 py-3.5 text-[1.6rem] font-medium leading-tight tracking-[-0.02em] ${
+                    className={`flex items-baseline border-b border-g200 py-3.5 text-[1.6rem] font-medium leading-tight tracking-[-0.02em] ${
                       shown ? "animate-[fade-up_700ms_cubic-bezier(0.16,1,0.3,1)_both]" : "opacity-0"
                     }`}
                   >
-                    <span className="w-5 shrink-0 font-pixel text-[11px] leading-none tracking-normal text-g400">
-                      {String(i).padStart(2, "0")}
-                    </span>
                     {item.label}
                   </Link>
                 </li>
@@ -138,19 +136,28 @@ export function MobileNav() {
           </nav>
 
           <div className="mt-auto grid gap-5 pt-6">
-            {ask.enabled && (
-              <button type="button" onClick={() => openAndClose("open-ask")} className="micro flex items-center gap-2 py-1 text-left text-g500 transition-colors duration-200 hover:text-ink">
-                <Icon name="spark" className="size-3.5" /> Ask anything
-              </button>
-            )}
             <button type="button" onClick={() => openAndClose("open-typing")} className="micro flex items-center gap-2 py-1 text-left text-g500 transition-colors duration-200 hover:text-ink">
               <Icon name="keyboard" className="size-3.5" /> Typing test
             </button>
-            {tour.enabled && (
-              <button type="button" onClick={() => openAndClose("start-tour")} className="micro flex items-center gap-2 py-1 text-left text-g500 transition-colors duration-200 hover:text-ink">
-                <Icon name="cursor" className="size-3.5" /> Take a tour
-              </button>
-            )}
+            <ul className="-ml-1.5 flex flex-wrap items-center gap-x-1 text-g500">
+              {site.socials.map((s) => {
+                const icon = socialNameFor(s.label);
+                return (
+                  <li key={s.label}>
+                    <a
+                      href={s.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${s.label} (opens in a new tab)`}
+                      title={s.label}
+                      className="grid h-9 min-w-9 place-items-center rounded-lg px-2 font-mono text-xs transition-[color,background-color] duration-200 hover:bg-g100 hover:text-ink"
+                    >
+                      {icon ? <SocialIcon name={icon} className="size-4" /> : s.label}
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
             <div className="flex items-center gap-2">
               <ThemeSwitch />
               <HeartButton />

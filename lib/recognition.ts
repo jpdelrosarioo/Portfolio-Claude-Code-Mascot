@@ -1,7 +1,7 @@
 // The browser's speech recognition (Web Speech API), shared by the microphone button and the "Hey Claude Code" listener.
 // The built-in TypeScript types do not include it yet, so just what is used here is described.
 
-export type RecognitionResult = { isFinal: boolean; 0: { transcript: string } };
+export type RecognitionResult = { isFinal: boolean; 0: { transcript: string; confidence?: number } };
 export type RecognitionEvent = { resultIndex: number; results: ArrayLike<RecognitionResult> };
 export type Recognition = {
   lang: string;

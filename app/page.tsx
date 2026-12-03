@@ -12,7 +12,6 @@ import { Portrait } from "@/components/portrait";
 import { ProjectDeck } from "@/components/project-deck";
 import { Reveal } from "@/components/reveal";
 import { Section } from "@/components/section";
-import { SocialIcon, socialNameFor } from "@/components/social-icon";
 import { portraitFocus, portraitFps, portraitFrames } from "@/lib/portrait-frames";
 import { ctas, projects, site } from "@/data/site";
 
@@ -56,27 +55,6 @@ export default function Home() {
                   <span key={i}>{seg.t}</span>
                 ),
               )}
-            </Reveal>
-
-            {/* Icons only; each link keeps its label for screen readers and the hover tooltip. -ml-2 lines the first icon up with the text above. */}
-            <Reveal as="ul" className="-ml-2 mt-5 flex flex-wrap items-center gap-x-1 text-g500 lg:hidden">
-              {site.socials.map((s) => {
-                const icon = socialNameFor(s.label);
-                return (
-                  <li key={s.label}>
-                    <a
-                      href={s.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`${s.label} (opens in a new tab)`}
-                      title={s.label}
-                      className="grid h-9 min-w-9 place-items-center rounded-lg px-2 font-mono text-xs max-lg:h-11 max-lg:min-w-11 transition-[color,background-color,transform] duration-200 hover:-translate-y-0.5 hover:bg-g100 hover:text-ink"
-                    >
-                      {icon ? <SocialIcon name={icon} /> : s.label}
-                    </a>
-                  </li>
-                );
-              })}
             </Reveal>
           </div>
         </div>

@@ -68,14 +68,14 @@ export function AllPostsList() {
                   router.push(href);
                 }
               }}
-              className="group flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-g200 bg-linear-to-b from-g50 to-bg text-left shadow-card transition-[transform,box-shadow,border-color] duration-200 hover:-translate-y-0.5 hover:border-g300 hover:shadow-card-hover sm:flex-row"
+              className="group flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-g200 bg-linear-to-b from-g50 to-bg text-left shadow-card transition-[scale,transform,box-shadow,border-color] duration-700 ease-out hover:scale-[1.015] hover:border-g300 hover:shadow-card-hover sm:flex-row"
             >
               <PostPhotoSwitcher
                 post={p}
                 compact
                 sizes="(min-width: 640px) 208px, 100vw"
                 className="aspect-[16/10] w-full shrink-0 border-b border-g200/80 sm:w-52 sm:border-b-0 sm:border-r"
-                imageClassName="transition-transform duration-300 ease-expo group-hover:scale-[1.04]"
+                imageClassName="transition-[scale,transform] duration-700 ease-out group-hover:scale-[1.03]"
               />
 
               <div className="flex flex-1 flex-col justify-center p-4 sm:p-5">
@@ -87,7 +87,7 @@ export function AllPostsList() {
                   <time className="micro shrink-0 text-g400">{p.date}</time>
                 </div>
 
-                <h2 className="mt-2 text-[16px] font-medium leading-snug text-ink transition-transform duration-300 ease-expo group-hover:translate-x-1">
+                <h2 className="mt-2 text-[16px] font-medium leading-snug text-ink">
                   {p.title}
                 </h2>
                 <p className="mt-1.5 line-clamp-2 text-[13px] leading-[1.5] text-g500">

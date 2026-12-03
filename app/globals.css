@@ -187,27 +187,49 @@
   80% { transform: translateY(-1px) scale(0.98); }
   100% { transform: none; opacity: 1; }
 }
-@keyframes mascot-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.5px); } }
-@keyframes mascot-blink { 0%, 90%, 100% { transform: scaleY(1); } 94% { transform: scaleY(0.1); } }
+@keyframes mascot-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1px); } }
+@keyframes mascot-lean {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  20% { transform: translate(0.4px, 0) rotate(2deg); }
+  35% { transform: translate(0.4px, 0) rotate(2deg); }
+  55% { transform: translate(-0.4px, 0) rotate(-2deg); }
+  70% { transform: translate(-0.4px, 0) rotate(-2deg); }
+}
+@keyframes mascot-eyes-look {
+  0%, 100% { transform: translateX(0); }
+  20%, 35% { transform: translateX(0.6px); }
+  55%, 70% { transform: translateX(-0.6px); }
+}
+@keyframes mascot-hip { 0%, 100% { transform: rotate(-16deg); } 50% { transform: rotate(16deg); } }
+@keyframes mascot-talk-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.2px); } }
+@keyframes mascot-hop-body { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.5px); } }
+@keyframes mascot-blink { 0%, 84%, 92%, 100% { transform: scaleY(1); } 88%, 96% { transform: scaleY(0.1); } }
 @keyframes mascot-swing { 0%, 100% { transform: rotate(-14deg); } 50% { transform: rotate(14deg); } }
 @keyframes mascot-wave { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-40deg); } 75% { transform: rotate(10deg); } }
 @keyframes bubble-in { from { opacity: 0; transform: translateY(6px) scale(0.97); } to { opacity: 1; transform: none; } }
 .mascot-pop { animation: mascot-pop 700ms cubic-bezier(0.16, 1, 0.3, 1) both; }
-.mascot-bob { animation: mascot-bob 2.4s ease-in-out infinite; }
-.mascot-eye { animation: mascot-blink 4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.mascot-bob { animation: mascot-bob 1.2s steps(2, end) infinite; }
+.mascot-lean { animation: mascot-lean 5.2s ease-in-out infinite; transform-box: fill-box; transform-origin: bottom center; }
+.mascot-eyes-look { animation: mascot-eyes-look 5.2s ease-in-out infinite; }
+.mascot-talk-bob { animation: mascot-talk-bob 0.28s steps(2, end) infinite; }
+.mascot-hop-body { animation: mascot-hop-body 0.36s steps(2, end) infinite; }
+.mascot-eye { animation: mascot-blink 4.5s steps(1, end) infinite; transform-box: fill-box; transform-origin: center; }
 .mascot-leg { animation: mascot-swing 1.6s ease-in-out infinite; transform-box: fill-box; transform-origin: top center; }
 .mascot-leg-alt { animation-delay: -0.8s; }
 .mascot-wave { animation: mascot-wave 0.9s ease-in-out 3; transform-box: fill-box; transform-origin: left center; }
 .bubble-in { animation: bubble-in 260ms cubic-bezier(0.16, 1, 0.3, 1) both; }
 /* ---------- the mascot walks, hops, dances, sleeps, and shows how it feels ---------- */
-@keyframes mascot-step { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.1px); } }
-@keyframes mascot-walk-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-0.9px); } }
+@keyframes mascot-step { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1px); } }
+@keyframes mascot-walk-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1px); } }
+@keyframes mascot-walk-arm { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1px); } }
 @keyframes mascot-dance-body { 0%, 100% { transform: translate(-0.6px, 0) rotate(-3deg); } 50% { transform: translate(0.6px, -1.2px) rotate(3deg); } }
 @keyframes mascot-dance-arm { 0%, 100% { transform: rotate(-60deg); } 50% { transform: rotate(35deg); } }
 @keyframes mascot-float { 0% { opacity: 0; transform: translateY(4px) scale(0.7); } 18% { opacity: 1; } 100% { opacity: 0; transform: translateY(-14px) scale(1.05); } }
-.mascot-step-a { animation: mascot-step 0.32s ease-in-out infinite; }
-.mascot-step-b { animation: mascot-step 0.32s ease-in-out infinite; animation-delay: -0.16s; }
-.mascot-walk-bob { animation: mascot-walk-bob 0.32s ease-in-out infinite; }
+.mascot-hip-a { animation: mascot-hip 0.32s ease-in-out infinite; transform-box: fill-box; transform-origin: top center; }
+.mascot-hip-b { animation: mascot-hip 0.32s ease-in-out infinite; animation-delay: -0.16s; transform-box: fill-box; transform-origin: top center; }
+.mascot-walk-bob { animation: mascot-walk-bob 0.28s steps(2, end) infinite; }
+.mascot-walk-arm { animation: mascot-walk-arm 0.28s steps(2, end) infinite; }
+.mascot-walk-arm-alt { animation: mascot-walk-arm 0.28s steps(2, end) infinite; animation-delay: -0.14s; }
 .mascot-dance-body { animation: mascot-dance-body 0.42s ease-in-out infinite; transform-box: fill-box; transform-origin: bottom center; }
 .mascot-dance-arm { animation: mascot-dance-arm 0.42s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
 .mascot-dance-alt { animation-delay: -0.21s; }

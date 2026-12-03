@@ -91,7 +91,7 @@ export const isGoodbye = (text: string) => GOODBYE.test(text.toLowerCase().repla
 const DEAF_MS = 1500;
 
 /** Once the recogniser has marked what was said as final, how much longer to wait before taking it as the whole message. */
-const FINAL_PAUSE_MS = 600;
+const FINAL_PAUSE_MS = 900;
 const FINAL_PAUSE_DANGLING_MS = 1400; // (when the sentence stops in the middle)
 /** A sentence that ends in one of these has not ended. */
 const DANGLING = new Set(
@@ -521,7 +521,7 @@ export function createWakeListener(o: WakeOptions) {
    * Is the microphone louder right now than it was while the mascot spoke on its own? By "clearly" (the default), or only a
    * little (the words it hears then say whether it is a person or an echo). Returns null when it cannot tell yet.
    */
-  const louderThanMascot = (factor = 1.3, add = 0.006, count = LOUD_WINDOW - 2): boolean | null => {
+  const louderThanMascot = (factor = 1.65, add = 0.015, count = LOUD_WINDOW - 1): boolean | null => {
     if (!o.meter?.ready() || loud.length < LOUD_WINDOW + LOUD_NEEDED) return null;
     const now = loud.slice(-LOUD_WINDOW);
     const before = loud.slice(0, -LOUD_WINDOW);
@@ -543,8 +543,8 @@ export function createWakeListener(o: WakeOptions) {
    * compared: a misheard echo is still an echo), so what is counted is only what somebody else says; it takes a few words
    * said within a couple of seconds (an explicit "stop" or "wait" is enough on its own), and with a working meter one more, so
    * that echo garbled in a strange way cannot stop it. */
-  // One of these is enough on its own (the words people use to get someone's attention or to make them stop)
-  const STOP_WORDS = new Set(["stop", "wait", "pause", "quiet", "enough", "listen", "excuse", "hold", "no", "hey", "hello", "hi", "sorry", "pardon", "huh", "what", "why", "how", "please"]);
+  // Explicit interruption commands (kept narrow so casual echo/background words don't trip it)
+  const STOP_WORDS = new Set(["stop", "wait", "pause", "quiet", "enough", "hold"]);
   const WORD_WINDOW_MS = 2500;
   const WORDS_QUIET_MS = 800; // right after a message is sent, the recogniser may still be rewriting its end: it does not count as new speech
   let seen: Mark = START; // where the results stood at the last look
@@ -557,7 +557,11 @@ export function createWakeListener(o: WakeOptions) {
     const now = Date.now();
     const before = seen;
     let fresh = "";
-    for (let k = Math.max(before.i, 0); k < res.length; k++) fresh += ` ${since(k === before.i ? before.t : "", res[k][0].transcript)}`;
+    for (let k = Math.max(before.i, 0); k < res.length; k++) {
+      const conf = res[k][0].confidence;
+      if (res[k].isFinal && typeof conf === "number" && conf > 0 && conf < 0.45) continue;
+      fresh += ` ${since(k === before.i ? before.t : "", res[k][0].transcript)}`;
+    }
     seen = endOf(res);
     const echo = voice ? wordsOf(o.echoText?.() ?? "").map((x) => x.w) : [];
     // (an echo is written down in all sorts of ways: a word that only sounds like one the mascot said is not counted either)
@@ -582,14 +586,13 @@ export function createWakeListener(o: WakeOptions) {
     }
     const total = wordLog.reduce((a, e) => a + e.n, 0);
     const stop = wordLog.some((e) => e.stop);
-    // Two words (the recogniser rewriting the end of what they just said must not count as new speech). While the mascot's voice
-    // plays and the meter works, the microphone must also be a little louder than the voice alone (an echo that was written down
-    // as new words is no louder than the voice), and until that can be judged, more words are needed.
-    let need = 2;
-    if (voice && o.meter?.ready() && !stop) {
-      const louder = louderThanMascot(1.1, 0.003, 2);
+    // Require 3 non-echo words, and while the mascot's voice plays and the meter works, require the microphone
+    // to be noticeably louder than the mascot's voice alone.
+    let need = 3;
+    if (voice && o.meter?.ready()) {
+      const louder = louderThanMascot(1.35, 0.008, 3);
       if (louder === false) return;
-      if (louder === null) need = 4;
+      if (louder === null) need = 5;
     }
     if (total < need && !stop) return;
     evBase = wordLog[0].before; // (their first words are not lost: the message starts where they began)

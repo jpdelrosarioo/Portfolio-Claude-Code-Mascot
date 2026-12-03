@@ -46,7 +46,7 @@ export default async function BlogPostPage({
 
         <Link
           href="/blog"
-          className="micro shrink-0 text-g500 transition-colors duration-200 hover:text-ink"
+          className="micro inline-flex shrink-0 items-center gap-1 rounded-full border border-g200 bg-g50 px-3 py-1.5 text-g500 transition-colors duration-200 hover:border-g300 hover:text-ink"
         >
           ← All posts
         </Link>

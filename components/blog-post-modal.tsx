@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import type { Post } from "@/data/site";
 import { renderHighlightedParagraph } from "./blog-article-content";
 import { BLOG_CATEGORY_LABEL, PostPhotoSwitcher } from "./post-photo-switcher";
@@ -15,6 +16,12 @@ export function BlogPostModal({
   post: Post | null;
   onClose: () => void;
 }) {
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
   useEffect(() => {
     if (!post) return;
     const prevOverflow = document.body.style.overflow;
@@ -29,15 +36,15 @@ export function BlogPostModal({
     };
   }, [post, onClose]);
 
-  if (!post) return null;
+  if (!post || !mounted) return null;
 
-  return (
+  return createPortal(
     <div
       role="dialog"
       aria-modal="true"
       aria-labelledby="blog-modal-title"
       onClick={onClose}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 sm:p-5"
+      className="fixed inset-0 z-[70] flex items-center justify-center bg-black/65 sm:p-5"
     >
       <article
         onClick={(e) => e.stopPropagation()}
@@ -109,6 +116,7 @@ export function BlogPostModal({
           </div>
         </div>
       </article>
-    </div>
+    </div>,
+    document.body,
   );
 }

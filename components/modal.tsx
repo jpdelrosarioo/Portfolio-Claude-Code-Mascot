@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { cx } from "@/lib/cx";
 import { play } from "@/lib/sounds";
 
@@ -94,15 +95,15 @@ export function Modal({
     return () => window.removeEventListener("keydown", onKey);
   }, [open, onClose]);
 
-  if (!mounted) return null;
+  if (!mounted || typeof document === "undefined") return null;
 
-  return (
+  return createPortal(
     <div
       className={cx(
         "fixed inset-0 z-[70] grid place-items-start justify-items-center px-4 pt-[12vh] transition-opacity duration-200",
         shown ? "opacity-100" : "opacity-0",
       )}
-      onMouseDown={(e) => {
+      onPointerDown={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
@@ -118,8 +119,19 @@ export function Modal({
           shown ? "scale-100" : "scale-95",
         )}
       >
+        <div className="flex justify-end pb-1">
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label={`Close ${label}`}
+            className="micro inline-flex items-center gap-1 rounded-full border border-g200 bg-g50 px-2.5 py-1 text-g500 transition-colors hover:border-g300 hover:text-ink"
+          >
+            Close <span aria-hidden>×</span>
+          </button>
+        </div>
         {children}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
