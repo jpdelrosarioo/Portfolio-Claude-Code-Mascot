@@ -102,7 +102,7 @@ export function MobileNav() {
           role="dialog"
           aria-modal="true"
           aria-label="Site menu"
-          className={`fixed inset-0 z-[60] flex flex-col bg-bg px-4 pb-6 transition-opacity duration-200 lg:hidden ${
+          className={`fixed inset-0 z-[60] flex flex-col overflow-y-auto bg-bg px-4 pb-6 transition-opacity duration-200 lg:hidden ${
             shown ? "opacity-100" : "opacity-0"
           }`}
         >
