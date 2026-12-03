@@ -1036,7 +1036,7 @@ export function NameMascot({ name, className }: { name: string; className?: stri
       </h1>
       {spot && (
         <span
-          className="pointer-events-none absolute block font-pixel text-[clamp(2.1rem,8vw,2.6rem)] leading-none"
+          className="pointer-events-none absolute block font-pixel text-[clamp(1.5rem,6.2vw,1.95rem)] leading-none"
           style={{ left: spot.left, top: spot.top, width: spot.width, height: "1em" }}
         >
           {step !== "hidden" && (

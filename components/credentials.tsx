@@ -1,14 +1,6 @@
 import Image from "next/image";
-import { Organizations, certifications, recommendations } from "@/data/site";
+import { Organizations, certifications, learningBuilding } from "@/data/site";
 import { Reveal } from "./reveal";
-
-const initials = (name: string) =>
-  name
-    .split(/\s+/)
-    .map((w) => w[0])
-    .slice(0, 2)
-    .join("")
-    .toUpperCase();
 
 /** Three cards, each with an inset hairline frame and a logo slot. */
 export function Certifications() {
@@ -55,27 +47,58 @@ export function Certifications() {
 }
 
 /** Quote cards: serif text, hairline, then who said it. */
-export function Recommendations() {
+/** Single wide status/bento card for what I'm currently learning & building. */
+export function LearningBuilding() {
   return (
-    <ul className="grid gap-3 sm:grid-cols-3">
-      {recommendations.map((r) => (
-        <Reveal as="li" key={r.name} className="flex flex-col rounded-2xl border border-g200 bg-g50 p-5">
-          <span aria-hidden className="mb-2 font-pixel text-2xl leading-none text-g400">
-            “
-          </span>
-          <blockquote className="line-clamp-5 flex-1 font-serif text-[15px] leading-[1.6]">{r.quote}</blockquote>
-          <div className="mt-5 flex items-center gap-3 border-t border-g200 pt-4">
-            <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-full bg-g100 font-mono text-[10px] font-medium">
-              {initials(r.name)}
-            </span>
-            <span className="min-w-0">
-              <span className="block truncate text-[13px] font-semibold leading-tight">{r.name}</span>
-              <span className="micro mt-0.5 block truncate text-g500">{r.role}</span>
-            </span>
-          </div>
-        </Reveal>
-      ))}
-    </ul>
+    <Reveal className="rounded-2xl border border-g200 bg-linear-to-b from-g50 to-bg p-[5px] shadow-card">
+      <div className="rounded-xl border border-g200 p-5 sm:p-6">
+        <div className="mb-4 flex items-center gap-2">
+          <span aria-hidden className="size-2 rounded-full bg-emerald-500" />
+          <span className="micro text-g500">Active Focus</span>
+        </div>
+
+        {learningBuilding.length === 0 ? (
+          <p className="text-[13px] leading-[1.6] text-g500">Nothing listed yet.</p>
+        ) : (
+          <ul className="divide-y divide-g200">
+            {learningBuilding.map((item) => (
+              <li
+                key={item.title}
+                className="flex flex-col gap-4 py-4 first:pt-0 last:pb-0 sm:flex-row sm:items-start"
+              >
+                {item.image && (
+                  <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden rounded-lg border border-g200 bg-bg sm:w-44">
+                    <Image
+                      src={item.image}
+                      alt={item.title}
+                      fill
+                      sizes="(min-width: 640px) 176px, 100vw"
+                      className="object-cover object-top"
+                    />
+                  </div>
+                )}
+
+                <div className="min-w-0 flex-1">
+                  <span className="micro block text-g500">{item.category}</span>
+                  <h3 className="mt-1.5 text-[15px] font-semibold leading-snug">{item.title}</h3>
+                  <p className="mt-1.5 text-[13px] leading-[1.6] text-g500">{item.description}</p>
+                  {item.href && (
+                    <a
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="micro mt-2.5 inline-flex items-center gap-1 text-g400 transition-colors duration-200 hover:text-ink"
+                    >
+                      View course <span aria-hidden>↗</span>
+                    </a>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </Reveal>
   );
 }
 

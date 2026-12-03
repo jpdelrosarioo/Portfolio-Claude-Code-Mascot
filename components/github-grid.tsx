@@ -1,8 +1,9 @@
 import { site } from "@/data/site";
+import { GithubGridInteractive, type GithubDay, type GithubLevel, type GithubStats } from "./github-grid-interactive";
 import { Reveal } from "./reveal";
 
-type Level = 0 | 1 | 2 | 3 | 4;
-type Day = { date?: string; level: Level; count: number } | null;
+type Level = GithubLevel;
+type Day = GithubDay;
 type Data = { weeks: Day[][]; total: number; sample: boolean };
 
 const COUNT_BY_LEVEL = [0, 2, 5, 9, 14];
@@ -69,14 +70,37 @@ function sample(): Data {
   return { weeks, total, sample: true };
 }
 
-const prettyDate = (iso: string) =>
-  new Date(iso + "T00:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+function computeStats(weeks: Day[][], total: number): GithubStats {
+  let longestStreak = 0;
+  let currentStreak = 0;
+  let peakCount = 0;
+  let peakDate: string | undefined;
 
-/** The contribution graph, drawn like GitHub's: green squares, months and weekdays, a "Less → More" key. */
+  for (const week of weeks) {
+    for (const day of week) {
+      if (!day) continue;
+      if (day.count > 0) {
+        currentStreak += 1;
+        if (currentStreak > longestStreak) longestStreak = currentStreak;
+      } else {
+        currentStreak = 0;
+      }
+      if (day.count > peakCount) {
+        peakCount = day.count;
+        peakDate = day.date;
+      }
+    }
+  }
+
+  return { total, longestStreak, peakCount, peakDate };
+}
+
+/** The contribution graph, drawn like GitHub's: 3-stat summary bar, green squares, inline hover readout. */
 export async function GithubGrid() {
   const data = (await load(site.githubUser)) ?? sample();
   const W = LEFT + data.weeks.length * STEP - GAP;
   const H = TOP + 7 * STEP - GAP;
+  const stats = computeStats(data.weeks, data.total);
 
   // a month label above the first week that begins a new month (never closer than 3 weeks to the previous one)
   const monthLabels: { x: number; text: string }[] = [];
@@ -95,67 +119,14 @@ export async function GithubGrid() {
 
   return (
     <Reveal>
-      {/* On a narrow screen the graph keeps its size and scrolls sideways, like GitHub's */}
-      <div className="overflow-x-auto pb-1">
-        <svg
-          viewBox={`0 0 ${W} ${H}`}
-          role="img"
-          aria-label={`${data.total.toLocaleString()} GitHub contributions in the last year`}
-          className="h-auto w-full min-w-[640px]"
-        >
-          {monthLabels.map((m) => (
-            <text key={`${m.x}-${m.text}`} x={m.x} y={10} className="fill-g500" style={{ fontSize: 10, fontFamily: "var(--font-mono)" }}>
-              {m.text}
-            </text>
-          ))}
-          {[1, 3, 5].map((row) => (
-            <text
-              key={row}
-              x={0}
-              y={TOP + row * STEP + CELL - 2}
-              className="fill-g500"
-              style={{ fontSize: 10, fontFamily: "var(--font-mono)" }}
-            >
-              {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][row]}
-            </text>
-          ))}
-          {data.weeks.map((week, wi) =>
-            week.map((day, di) =>
-              day ? (
-                <rect
-                  key={`${wi}-${di}`}
-                  x={LEFT + wi * STEP}
-                  y={TOP + di * STEP}
-                  width={CELL}
-                  height={CELL}
-                  rx={2}
-                  ry={2}
-                  style={{ fill: `var(--gh${day.level})` }}
-                  className="stroke-ink/5"
-                  strokeWidth={1}
-                >
-                  {day.date && (
-                    <title>{`${day.count === 0 ? "No" : day.count} contribution${day.count === 1 ? "" : "s"} on ${prettyDate(day.date)}`}</title>
-                  )}
-                </rect>
-              ) : null,
-            ),
-          )}
-        </svg>
-      </div>
-
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
-        <p className="micro text-g500">
-          {data.sample ? "Sample data · set githubUser in data/site.ts" : `${data.total.toLocaleString()} contributions in the last year`}
-        </p>
-        <div className="micro flex items-center gap-1.5 text-g500" aria-hidden>
-          Less
-          {[0, 1, 2, 3, 4].map((l) => (
-            <span key={l} className="size-[11px] rounded-[2px] border border-ink/5" style={{ background: `var(--gh${l})` }} />
-          ))}
-          More
-        </div>
-      </div>
+      <GithubGridInteractive
+        weeks={data.weeks}
+        monthLabels={monthLabels}
+        stats={stats}
+        sample={data.sample}
+        width={W}
+        height={H}
+      />
     </Reveal>
   );
 }

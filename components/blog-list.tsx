@@ -1,23 +1,62 @@
-import { posts } from "@/data/site";
+"use client";
+
+import { useState } from "react";
+import { posts, type Post } from "@/data/site";
+import { BLOG_CATEGORY_LABEL, BlogPostModal } from "./blog-post-modal";
+import { PostPhotoSwitcher } from "./post-photo-switcher";
 import { Reveal } from "./reveal";
 
-/** Plain hairline rows: title + date, with a one-line excerpt underneath. */
+/** Compact photo cards for life updates & events; clicking a card opens the full post modal. */
 export function BlogList() {
+  const [selected, setSelected] = useState<Post | null>(null);
+
   return (
-    <ul className="border-t border-g200">
-      {posts.map((p) => (
-        <Reveal as="li" key={p.title} className="border-b border-g200">
-          <a href={p.href} className="group block py-4">
-            <div className="flex items-baseline justify-between gap-4">
-              <h3 className="text-[15px] font-medium transition-transform duration-300 ease-expo group-hover:translate-x-1">
-                {p.title}
-              </h3>
-              <time className="micro shrink-0 text-g500">{p.date}</time>
+    <>
+      <Reveal>
+        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-3">
+          {posts.slice(0, 3).map((p) => (
+            <div
+              key={p.title}
+              role="button"
+              tabIndex={0}
+              onClick={() => setSelected(p)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  setSelected(p);
+                }
+              }}
+              className="flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-g200 bg-linear-to-b from-g50 to-bg text-left shadow-card"
+            >
+              <PostPhotoSwitcher
+                post={p}
+                compact
+                sizes="(min-width: 640px) 220px, 100vw"
+                className="aspect-[16/10] w-full border-b border-g200/80"
+              />
+
+              <div className="flex flex-1 flex-col p-3.5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="micro text-g500">
+                    {BLOG_CATEGORY_LABEL[p.category]}
+                    {p.location ? ` · ${p.location}` : ""}
+                  </span>
+                  <time className="micro shrink-0 text-g400">{p.date}</time>
+                </div>
+
+                <h3 className="mt-1.5 line-clamp-1 text-[14px] font-medium leading-snug text-ink">
+                  {p.title}
+                </h3>
+                <p className="mt-1 line-clamp-2 text-[12px] leading-[1.45] text-g500">
+                  {p.excerpt}
+                </p>
+              </div>
             </div>
-            <p className="mt-1 truncate text-[13px] text-g500">{p.excerpt}</p>
-          </a>
-        </Reveal>
-      ))}
-    </ul>
+          ))}
+        </div>
+      </Reveal>
+
+      <BlogPostModal post={selected} onClose={() => setSelected(null)} />
+    </>
   );
 }

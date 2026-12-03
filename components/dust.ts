@@ -297,6 +297,7 @@ export function createDust(base: HTMLCanvasElement, overlay: HTMLCanvasElement, 
     enter(px, py) {
       if (hover) return;
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      if (document.documentElement.dataset.perf === "low") return;
       hover = true;
       waiting = n; // dots that are home are part of the picture again
       ox = px;

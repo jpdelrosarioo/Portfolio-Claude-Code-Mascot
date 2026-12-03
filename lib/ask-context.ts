@@ -3,8 +3,8 @@ import {
   certifications,
   experience,
   latestBuild,
+  learningBuilding,
   projects,
-  recommendations,
   site,
   stack,
   type Project,
@@ -57,8 +57,8 @@ export function buildKnowledge() {
     "",
     "Organizations:",
     ...Organizations.map((a) => `- ${a.name} (${a.role})`),
-    "",
-    "What other people say:",
-    ...recommendations.map((r) => `- ${r.name}, ${r.role}: "${r.quote}"`),
+    ...(learningBuilding.length > 0
+      ? ["", "Currently learning & building:", ...learningBuilding.map((item) => `- ${item.category}: ${item.title} — ${item.description}`)]
+      : []),
   ].join("\n");
 }

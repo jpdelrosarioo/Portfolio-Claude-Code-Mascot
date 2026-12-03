@@ -30,7 +30,7 @@ export type PortraitFrames = {
 
 export const site = {
   name: "JP del Rosario",
-  title: "JP del Rosario — AI Software Engineer", // EDIT
+  title: "JP del Rosario — AI Engineer", // EDIT
   description: "JP Del Rosario — developer and designer building modern web and mobile products.", // EDIT
   email: "delrosarioo.jp@gmail.com", // EDIT
   available: true,
@@ -65,24 +65,12 @@ export const site = {
   githubUser: "jpdelrosarioo", // EDIT
   /** Intro sentence. Plain text mixed with inline chips. */
   intro: [
-    { t: "I'm a " },
-    { chip: "Student" },
-    { t: " and aspiring AI software engineer " },
+    { t: "I'm a Student and aspiring AI Engineer " },
     { logos: ["gemini", "openai", "claude", "groq"] },
-    { t: ". I love testing new " },
-    { chip: "Technology", icon: "cpu" },
-    { t: " & " },
-    { chip: "Application", icon: "app" },
-    { t: ", and these days I'm focused on " },
-    { t: "generative AI" },
-    { t: "." },
+    { t: ". I love testing new Technology & Application, and these days I'm focused on generative AI." },
     { br: true },
-    { t: "Right now I'm building my " },
-    { chip: "foundations", icon: "zap" },
-    { t: " every day, and I love turning what I learn into " },
-    { chip: "things", icon: "pen" },
-    { t: " people can actually use." },
-  ] as Segment[], // EDIT 
+    { t: "Right now I'm building my foundations every day, and I love turning what I learn into things people can actually use." },
+  ] as Segment[], // EDIT
   /** Shown as icons. A label of github, linkedin, instagram or x (twitter) gets its logo; any other label stays as text. */
   socials: [
     { label: "github", href: "https://github.com/jpdelrosarioo" },
@@ -106,7 +94,7 @@ export const nav = {
     { id: "experience", label: "Experience" },
     { id: "stack", label: "Stack" },
     { id: "certifications", label: "Certifications" },
-    { id: "recommendations", label: "Recommendations" },
+    { id: "learning-building", label: "Learning & Building" },
     { id: "organizations", label: "Organizations" },
     { id: "github", label: "GitHub" },
   ] as { id: string; label: string }[],
@@ -123,18 +111,72 @@ export const navItems: { id: string; label: string }[] = [
 /* ---------- Newest build (the wide card under the intro) ---------- */
 // EDIT: your newest app. Same fields as a project below.
 export const latestBuild: Project = {
-  title: "My newest app",
-  description: "What it is, who it's for, and the part you're proudest of. One or two sentences about the app you built most recently.",
-  mark: "N1",
-  badges: ["New", "Mobile app"],
-  links: [{ label: "Visit", href: "#" }, { label: "Source", href: "#" }],
+  title: "SYLLBASE",
+  description:
+    "Build, validate, review, approve, archive, and analyze undergraduate syllabi with AI-driven alignment in one institutional workspace.",
+  mark: "SB",
+  image: "/projects/cite-logo.png",
+  badges: ["New"],
+  links: [{ label: "Visit", href: "https://syllabus-artificial-intelligence-alignment-generator.pages.dev" }],
 };
 
-/* ---------- 01 — blog ---------- */
-export const posts = [
-  { title: "A post title goes here", excerpt: "One line that tells the reader why this is worth their time and what they'll take away from it.", date: "Oct 2026", href: "#" },
-  { title: "Another thing I learned", excerpt: "A short summary of the story, the lesson, or the thing you built and how it went.", date: "Sep 2026", href: "#" },
-  { title: "How I built something small", excerpt: "Walk through the idea, the stack, and the part that surprised you along the way.", date: "Aug 2026", href: "#" },
+/* ---------- 01 — blog (life updates & events) ---------- */
+export type Post = {
+  title: string;
+  excerpt: string;
+  date: string;
+  href: string;
+  category: "life" | "event";
+  /** Optional photo in /public, e.g. "/blog/my-event.jpg". */
+  image?: string;
+  /** Optional switchable photos in /public shown in a fixed-ratio gallery. */
+  images?: string[];
+  /** Optional venue or city, useful for events. */
+  location?: string;
+  /** Full paragraphs shown inside the modal when clicked (supports **bold** highlights). */
+  content?: string[];
+};
+
+export const posts: Post[] = [
+  {
+    title: "A post title goes here",
+    excerpt: "One line that tells the reader why this is worth their time and what they'll take away from it.",
+    date: "Oct 2026",
+    href: "#",
+    category: "life",
+    content: [
+      "One line that tells the reader why this is worth their time and what they'll take away from it.",
+      "Add more paragraphs here for your full life update story when someone clicks the card.",
+    ],
+  },
+  {
+    title: "DevFest Manila Main Stage 2026",
+    excerpt: "Highlights from DevFest Manila Main Stage 2026: Vibe Coding with Google AI, securing AI apps with Model Armor, and turning Kaggle data into live apps with Gemini 4.",
+    date: "Aug 28, 2026",
+    href: "#",
+    category: "event",
+    location: "Manila",
+    images: [
+      "/blog/devfest-manila-stage.jpg",
+      "/blog/devfest-manila-gemini4.jpg",
+      "/blog/devfest-manila-speakers.jpg",
+    ],
+    content: [
+      'The event tackled **"Build with AI: Vibecoding Handbook & Prompt Maxxing Challenge"**, explaining what Vibe Coding is and introducing a new way to build apps, agents, and workflows at speed. Developers and builders can supercharge their work even without prior coding experience—using Google AI and its newest models, you can build apps in just one minute.',
+      'It also featured **"Your AI App Is Secure... Are You Sure?"** by **Yuba Raj Panta** (Senior DevOps/SRE Engineer, PageUp & Google Developer Expert for Google Cloud), which emphasized the importance of cybersecurity. Beyond vibe coding, it is crucial to be aware of the vulnerabilities that can affect your app once published to the public, and to protect your AI with Model Armor so your system cannot be tricked.',
+      'Another highlight was **"From Kaggle Data to Live Apps with Gemini 4 in Google AI Studio"** by **Jastine Dela Paz** (UX Lead, NoteIQ, Inc. & Community Lead, GDG Manila), who taught us how to turn raw data into a real application that can track your emotions through patterns.',
+    ],
+  },
+  {
+    title: "How I built something small",
+    excerpt: "Walk through the idea, the stack, and the part that surprised you along the way.",
+    date: "Aug 2026",
+    href: "#",
+    category: "life",
+    content: [
+      "Walk through the idea, the stack, and the part that surprised you along the way.",
+    ],
+  },
 ]; // EDIT
 
 /* ---------- 02 — projects ---------- */
@@ -201,11 +243,24 @@ export const certifications = [
   { title: "Foundational C# with Microsoft", issuer: "MICROSOFT", mark: "/projects/microsoft.svg", href: "https://www.freecodecamp.org/certification/jprizaldelrosario/foundational-c-sharp-with-microsoft" },
 ]; // EDIT
 
-/* ---------- 05 — recommendations ---------- */
-export const recommendations = [
-  { quote: "A short, genuine quote from someone you worked with about what you're like to work with.", name: "Person One", role: "Title, Company" },
-  { quote: "It was a real pleasure to work together. Consistently delivers and makes the whole team better.", name: "Person Two", role: "Title, Company" },
-  { quote: "One of the most talented people I've mentored. A fast learner who always finishes what they start.", name: "Person Three", role: "Title, Company" },
+/* ---------- 05 — learning & building ---------- */
+export type LearningBuildingItem = {
+  category: string;
+  title: string;
+  description: string;
+  image?: string;
+  href?: string;
+};
+
+export const learningBuilding: LearningBuildingItem[] = [
+  {
+    category: "LEARNING · COURSERA",
+    title: "Microsoft Generative and Agentic AI Basics",
+    description:
+      "4-course specialization covering generative AI foundations, RAG pipelines, Azure AI Foundry, and intelligent agent workflows.",
+    image: "/projects/coursera-microsoft-ai.png",
+    href: "https://www.coursera.org/specializations/microsoft-generative-and-agentic-ai-basics",
+  },
 ]; // EDIT
 
 /* ---------- 06 — Organizations ---------- */
@@ -218,11 +273,10 @@ export const Organizations = [
 /* ---------- Section links ("All posts →") ---------- */
 // EDIT: point these at real pages when you have them
 export const ctas = {
-  blog: "blog",
-  projects: "projects",
-  experience: "experience",
-  certifications: "certifications",
-  recommendations: "recommendations",
+  blog: "/blog",
+  projects: "/projects",
+  experience: "/experience",
+  certifications: "/certifications",
   organizations: "organizations",
 };
 

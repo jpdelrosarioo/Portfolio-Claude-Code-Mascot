@@ -1,9 +1,10 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ask, navItems, site, tour } from "@/data/site";
+import { HeartButton } from "./heart-button";
 import { Icon } from "./icons";
-import { SoundToggle } from "./sound-toggle";
 import { ThemeCycle, ThemeSwitch } from "./theme-switch";
 
 const textBtn =
@@ -76,9 +77,9 @@ export function MobileNav() {
   return (
     <>
       <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-g200 bg-bg/90 px-4 backdrop-blur-md lg:hidden">
-        <a href="#top" className="flex h-11 items-center font-medium">
+        <Link href="/" className="flex h-11 items-center font-medium">
           {site.name}
-        </a>
+        </Link>
         <div className="flex items-center gap-4">
           <ThemeCycle />
           <button
@@ -106,7 +107,9 @@ export function MobileNav() {
           }`}
         >
           <div className="flex h-14 items-center justify-between border-b border-g200">
-            <span className="font-medium">{site.name}</span>
+            <Link href="/" onClick={close} className="font-medium">
+              {site.name}
+            </Link>
             <button ref={closeRef} type="button" className={textBtn} onClick={close}>
               Close
             </button>
@@ -116,8 +119,8 @@ export function MobileNav() {
             <ol className="pt-6">
               {navItems.map((item, i) => (
                 <li key={item.id}>
-                  <a
-                    href={`#${item.id}`}
+                  <Link
+                    href={`/#${item.id}`}
                     onClick={close}
                     style={{ animationDelay: `${50 + i * 50}ms` }}
                     className={`flex items-baseline gap-4 border-b border-g200 py-3.5 text-[1.6rem] font-medium leading-tight tracking-[-0.02em] ${
@@ -128,7 +131,7 @@ export function MobileNav() {
                       {String(i).padStart(2, "0")}
                     </span>
                     {item.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ol>
@@ -150,7 +153,7 @@ export function MobileNav() {
             )}
             <div className="flex items-center gap-2">
               <ThemeSwitch />
-              <SoundToggle />
+              <HeartButton />
             </div>
           </div>
         </div>

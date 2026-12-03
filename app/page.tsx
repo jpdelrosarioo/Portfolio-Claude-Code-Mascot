@@ -1,10 +1,10 @@
 import { AiLogos } from "@/components/ai-logos";
-import { OrganizationsList, Certifications, Recommendations } from "@/components/credentials";
+import { OrganizationsList, Certifications, LearningBuilding } from "@/components/credentials";
 import { CopyEmail } from "@/components/copy-email";
 import { EmailButton } from "@/components/email-button";
 import { NameMascot } from "@/components/name-mascot";
 import { BlogList } from "@/components/blog-list";
-import { Experience } from "@/components/experience";
+import { Experience, Stack } from "@/components/experience";
 import { GithubGrid } from "@/components/github-grid";
 import { Icon } from "@/components/icons";
 import { LatestBuild } from "@/components/latest-build";
@@ -13,7 +13,6 @@ import { ProjectDeck } from "@/components/project-deck";
 import { Reveal } from "@/components/reveal";
 import { Section } from "@/components/section";
 import { SocialIcon, socialNameFor } from "@/components/social-icon";
-import { Status } from "@/components/status";
 import { portraitFocus, portraitFps, portraitFrames } from "@/lib/portrait-frames";
 import { ctas, projects, site } from "@/data/site";
 
@@ -28,12 +27,6 @@ export default function Home() {
     <div className="mx-auto max-w-[44rem] px-4 pt-12 lg:max-w-[45rem] lg:px-6 lg:pt-24">
       {/* ───────── Hero ───────── */}
       <header id="top" className="relative isolate scroll-mt-14">
-        {/* Halftone accent — dissolves into the corner */}
-        <div
-          aria-hidden
-          className="halftone mask-corner absolute -right-4 -top-12 -z-10 h-72 w-[min(24rem,80vw)] opacity-60 lg:-right-6 lg:-top-24"
-        />
-
         <div className="grid items-start gap-8 sm:grid-cols-[18rem_1fr] sm:gap-9">
           <Reveal className="mx-auto w-full max-w-[18rem] sm:mx-0">
             <Portrait src={site.portrait || undefined} srcDark={site.portraitDark || undefined} frames={portraitFrames()} fps={portraitFps()} alt={`Portrait of ${site.name}`} style={site.portraitStyle} focus={portraitFocus()} />
@@ -42,7 +35,7 @@ export default function Home() {
           <div>
             {/* relative z-30: the mascot's speech bubble opens over the intro text below */}
             <Reveal className="relative z-30">
-              <NameMascot name={site.name} className="font-pixel text-[clamp(2.1rem,8vw,2.6rem)] leading-none" />
+              <NameMascot name={site.name} className="whitespace-nowrap font-pixel text-[clamp(1.5rem,6.2vw,1.95rem)] leading-none" />
             </Reveal>
 
             <Reveal as="p" className="mt-6 text-[15px] leading-[2.15]">
@@ -66,7 +59,7 @@ export default function Home() {
             </Reveal>
 
             {/* Icons only; each link keeps its label for screen readers and the hover tooltip. -ml-2 lines the first icon up with the text above. */}
-            <Reveal as="ul" className="-ml-2 mt-5 flex flex-wrap items-center gap-x-1 text-g500">
+            <Reveal as="ul" className="-ml-2 mt-5 flex flex-wrap items-center gap-x-1 text-g500 lg:hidden">
               {site.socials.map((s) => {
                 const icon = socialNameFor(s.label);
                 return (
@@ -85,59 +78,54 @@ export default function Home() {
                 );
               })}
             </Reveal>
-
-            {site.available && (
-              <Reveal className="mt-6">
-                <Status>Available for new projects</Status>
-              </Reveal>
-            )}
           </div>
         </div>
 
         <LatestBuild />
       </header>
 
-      {/* ───────── 01 — blog ───────── */}
-      <Section id="blog" label="01 — blog" cta={{ label: "All posts", href: ctas.blog }}>
+      {/* ───────── Blog ───────── */}
+      <Section id="blog" label="Blog" cta={{ label: "All posts", href: ctas.blog }}>
         <BlogList />
       </Section>
 
-      {/* ───────── 02 — projects ───────── */}
-      <Section id="projects" label="02 — projects" cta={{ label: "All projects", href: ctas.projects }}>
+      {/* ───────── Projects ───────── */}
+      <Section id="projects" label="Projects" cta={{ label: "All projects", href: ctas.projects }}>
         <ProjectDeck projects={projects} />
       </Section>
 
-      {/* ───────── 03 — experience (+ stack) ───────── */}
-      <Section id="experience" label="03 — experience" cta={{ label: "Full history", href: ctas.experience }}>
+      {/* ───────── Experience (+ stack) ───────── */}
+      <Section id="experience" label="Experience" cta={{ label: "Full history", href: ctas.experience }}>
         <Experience />
+        <Stack />
       </Section>
 
-      {/* ───────── 04 — certifications ───────── */}
-      <Section id="certifications" label="04 — certifications" cta={{ label: "All certifications", href: ctas.certifications }}>
+      {/* ───────── Certifications ───────── */}
+      <Section id="certifications" label="Certifications" cta={{ label: "All certifications", href: ctas.certifications }}>
         <Certifications />
       </Section>
 
-      {/* ───────── 05 — recommendations ───────── */}
-      <Section id="recommendations" label="05 — recommendations" cta={{ label: "All recommendations", href: ctas.recommendations }}>
-        <Recommendations />
+      {/* ───────── Learning & Building ───────── */}
+      <Section id="learning-building" label="Learning & Building">
+        <LearningBuilding />
       </Section>
 
-      {/* ───────── 06 — organizations ───────── */}
-      <Section id="organizations" label="06 — organizations" cta={{ label: "All organizations", href: ctas.organizations }}>
+      {/* ───────── Organizations ───────── */}
+      <Section id="organizations" label="Organizations" cta={{ label: "All organizations", href: ctas.organizations }}>
         <OrganizationsList />
       </Section>
 
-      {/* ───────── 07 — github ───────── */}
+      {/* ───────── GitHub ───────── */}
       <Section
         id="github"
-        label="07 — github"
+        label="GitHub"
         cta={site.githubUser ? { label: `@${site.githubUser} ↗`, href: githubHref } : undefined}
       >
         <GithubGrid />
       </Section>
 
       {/* ───────── Contact ───────── */}
-      <Section id="contact" label="08 — contact" title="Let's make something good.">
+      <Section id="contact" label="Contact" title="Let's make something good.">
         <Reveal as="p" className="mb-6 max-w-[34rem] text-g500">
           Have a project in mind, or just want to say hello? My inbox is open.
         </Reveal>
@@ -150,11 +138,8 @@ export default function Home() {
         </Reveal>
       </Section>
 
-      {/* Closing halftone band */}
-      <div aria-hidden className="halftone-fine mask-band mx-auto mt-24 h-24 w-full opacity-40" />
-
       {/* ───────── Footer ───────── */}
-      <footer className="mt-8 flex items-center justify-between gap-4 border-t border-g200 pb-8 pt-6">
+      <footer className="mt-24 flex items-center justify-between gap-4 border-t border-g200 pb-8 pt-6">
         <span className="micro text-g500">
           © {year} {site.name}
         </span>

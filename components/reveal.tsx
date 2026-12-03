@@ -15,12 +15,12 @@ function getObserver() {
         .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)
         .forEach((entry, i) => {
           const el = entry.target as HTMLElement;
-          el.style.setProperty("--d", `${Math.min(50 + i * 70, 330)}ms`);
+          el.style.setProperty("--d", `${Math.min(i * 30, 120)}ms`);
           el.dataset.in = "true";
           io.unobserve(el);
         });
     },
-    { threshold: 0.08, rootMargin: "0px 0px -6% 0px" },
+    { threshold: 0.01, rootMargin: "0px 0px 120px 0px" },
   );
   observer = io;
   return io;

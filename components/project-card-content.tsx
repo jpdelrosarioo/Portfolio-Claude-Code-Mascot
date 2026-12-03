@@ -8,11 +8,14 @@ export function ProjectCardContent({
   project: p,
   interactive = true,
   wide = false,
+  clamp = false,
 }: {
   project: Project;
   interactive?: boolean;
   /** Wide cards (the newest-build card) show a flatter screenshot. */
   wide?: boolean;
+  /** Clamp description to 3 lines so deck cards share an exact height. */
+  clamp?: boolean;
 }) {
   return (
     <>
@@ -69,9 +72,9 @@ export function ProjectCardContent({
         <h3 className="text-[17px] font-medium leading-tight tracking-[-0.01em]">{p.title}</h3>
       </div>
 
-      <p className="mt-3 text-[13px] leading-[1.6] text-g500">{p.description}</p>
+      <p className={cx("mt-3 text-[13px] leading-[1.6] text-g500", clamp && "line-clamp-3")}>{p.description}</p>
 
-      <div className="mt-4 flex flex-wrap gap-2">
+      <div className="mt-auto flex flex-wrap gap-2 pt-4">
         {p.links.map((l, li) => (
           <a
             key={l.label}

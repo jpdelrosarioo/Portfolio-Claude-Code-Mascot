@@ -1,22 +1,17 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Source_Serif_4 } from "next/font/google";
-import localFont from "next/font/local";
-import { CommandMenu } from "@/components/command-menu";
+import { Geist, Geist_Mono } from "next/font/google";
+import { HalftoneCloudsBg } from "@/components/halftone-clouds-bg";
 import { MobileNav } from "@/components/mobile-nav";
 import { Sidebar } from "@/components/sidebar";
 import { CleanAnchors } from "@/components/clean-anchors";
-import { SoundEffects } from "@/components/sound-effects";
+import { PerfTierSync } from "@/components/perf-tier";
 import { ThemeProvider } from "@/components/theme-provider";
-import { CursorTour } from "@/components/cursor-tour";
 import { TypingTest } from "@/components/typing-test";
 import { site } from "@/data/site";
 import "./globals.css";
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
 const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap" });
-const sourceSerif = Source_Serif_4({ subsets: ["latin"], variable: "--font-source-serif", display: "swap" });
-// Vercel's Geist Pixel (Square), self-hosted
-const geistPixel = localFont({ src: "./fonts/GeistPixel-Square.woff2", variable: "--font-geist-pixel", display: "swap" });
 
 export const metadata: Metadata = {
   title: site.title,
@@ -31,15 +26,15 @@ export const viewport: Viewport = {
   ],
 };
 
-// Resolve light / dark / system before first paint so there is no flash.
-const themeScript = `(function(){try{var c=localStorage.getItem("theme")||"system";}catch(e){var c="system"}var d=c==="dark"||(c==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);var r=document.documentElement;r.dataset.theme=d?"dark":"light";r.dataset.themeChoice=c;try{if(localStorage.getItem("sidebar")==="collapsed")r.dataset.sidebar="collapsed"}catch(e){}})();`;
+// Resolve light / dark / system and baseline CPU/RAM tier before first paint so there is no flash.
+const themeScript = `(function(){try{var c=localStorage.getItem("theme")||"system";}catch(e){var c="system"}var d=c==="dark"||(c==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);var r=document.documentElement;r.dataset.theme=d?"dark":"light";r.dataset.themeChoice=c;try{if(localStorage.getItem("sidebar")==="collapsed")r.dataset.sidebar="collapsed"}catch(e){}try{var n=navigator,hc=n.hardwareConcurrency||8,dm=n.deviceMemory||8,sd=n.connection&&n.connection.saveData;r.dataset.perf=(sd||hc<=2||dm<=2)?"low":(hc<=4||dm<=4)?"medium":"high"}catch(e){r.dataset.perf="high"}})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${geist.variable} ${geistMono.variable} ${sourceSerif.variable} ${geistPixel.variable}`}
+      className={`${geist.variable} ${geistMono.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
@@ -56,19 +51,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         <ThemeProvider>
+          <HalftoneCloudsBg />
           <MobileNav />
-          <Sidebar />
-          <CommandMenu />
           <TypingTest />
-          <CursorTour />
-          <SoundEffects />
+          <PerfTierSync />
           <CleanAnchors />
-          <main
-            id="main"
-            className="overflow-x-clip transition-[margin] duration-300 ease-expo lg:ml-56 collapsed:lg:ml-14"
-          >
-            {children}
-          </main>
+          <div className="relative z-10 mx-auto max-w-[64rem] lg:grid lg:grid-cols-[13.5rem_minmax(0,45rem)] lg:justify-between lg:gap-10 lg:px-6">
+            <Sidebar />
+            <main id="main" className="min-w-0 overflow-x-clip">
+              {children}
+            </main>
+          </div>
         </ThemeProvider>
       </body>
     </html>
