@@ -44,12 +44,14 @@ export function Certifications() {
     <>
       <Reveal>
         <MobileCardDeck
-          items={certifications}
           label="Certifications"
-          getKey={(c) => c.title}
-          getLabel={(c) => c.title}
-          renderItem={(c) => <CertCard c={c} />}
-        />
+          keys={certifications.map((c) => c.title)}
+          labels={certifications.map((c) => c.title)}
+        >
+          {certifications.map((c) => (
+            <CertCard key={c.title} c={c} />
+          ))}
+        </MobileCardDeck>
       </Reveal>
 
       <ul className="hidden gap-3 lg:grid lg:grid-cols-3">

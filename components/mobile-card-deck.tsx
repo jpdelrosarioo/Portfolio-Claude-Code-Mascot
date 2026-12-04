@@ -4,25 +4,23 @@ import { useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode
 import { cx } from "@/lib/cx";
 
 /** Clean centered stacked card deck for mobile: swipe left/right or use Prev/Next + dots. */
-export function MobileCardDeck<T>({
-  items,
+export function MobileCardDeck({
   label,
-  getKey,
-  getLabel,
-  renderItem,
+  keys,
+  labels,
+  children,
 }: {
-  items: T[];
   label: string;
-  getKey: (item: T) => string;
-  getLabel: (item: T) => string;
-  renderItem: (item: T, active: boolean) => ReactNode;
+  keys: string[];
+  labels: string[];
+  children: ReactNode[];
 }) {
   const [index, setIndex] = useState(0);
   const [dragX, setDragX] = useState(0);
   const startX = useRef<number | null>(null);
   const didSwipe = useRef(false);
 
-  const n = items.length;
+  const n = children.length;
   if (n === 0) return null;
 
   const go = (d: number) => setIndex((i) => (i + d + n) % n);
@@ -81,7 +79,7 @@ export function MobileCardDeck<T>({
         onKeyDown={onKeyDown}
         className="relative mx-auto grid w-full max-w-[20rem] touch-pan-y select-none pb-6 outline-none focus-visible:rounded-2xl focus-visible:ring-2 focus-visible:ring-ink/30"
       >
-        {items.map((item, i) => {
+        {children.map((child, i) => {
           const step = (i - index + n) % n;
           const active = step === 0;
           const depth = Math.min(step, 2);
@@ -92,7 +90,7 @@ export function MobileCardDeck<T>({
 
           return (
             <div
-              key={getKey(item)}
+              key={keys[i] ?? i}
               aria-hidden={!active}
               style={{
                 transform: `translate3d(${tx}px, ${ty}px, 0) scale(${scale})`,
@@ -108,7 +106,7 @@ export function MobileCardDeck<T>({
                 !active && "pointer-events-none [&_a]:pointer-events-none",
               )}
             >
-              {renderItem(item, active)}
+              {child}
             </div>
           );
         })}
@@ -125,12 +123,12 @@ export function MobileCardDeck<T>({
             ← Prev
           </button>
           <div className="flex items-center gap-1" role="group" aria-label={`Choose ${label}`}>
-            {items.map((item, i) => (
+            {children.map((_, i) => (
               <button
-                key={getKey(item)}
+                key={keys[i] ?? i}
                 type="button"
                 onClick={() => setIndex(i)}
-                aria-label={`Show ${getLabel(item)}`}
+                aria-label={`Show ${labels[i] ?? `item ${i + 1}`}`}
                 aria-current={i === index}
                 className="grid size-8 place-items-center"
               >

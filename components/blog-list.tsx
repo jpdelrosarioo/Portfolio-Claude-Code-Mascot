@@ -56,12 +56,12 @@ export function BlogList() {
     <>
       <Reveal>
         <MobileCardDeck
-          items={items}
           label="Blog posts"
-          getKey={(p) => p.title}
-          getLabel={(p) => p.title}
-          renderItem={(p) => renderCard(p)}
-        />
+          keys={items.map((p) => p.title)}
+          labels={items.map((p) => p.title)}
+        >
+          {items.map((p) => renderCard(p))}
+        </MobileCardDeck>
 
         <div className="hidden gap-3.5 lg:grid lg:grid-cols-3">
           {items.map((p) => renderCard(p))}
