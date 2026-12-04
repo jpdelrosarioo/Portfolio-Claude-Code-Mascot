@@ -5,7 +5,7 @@ import { Reveal } from "./reveal";
 /** Three cards, each with an inset hairline frame and a logo slot. */
 export function Certifications() {
   return (
-    <ul className="grid gap-3 sm:grid-cols-3">
+    <ul className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3">
       {certifications.map((c) => (
         <Reveal
           as="li"
@@ -16,7 +16,7 @@ export function Certifications() {
             href={c.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="group grid h-full justify-items-center gap-1 rounded-xl border border-g200 px-3 py-5 text-center"
+            className="group grid h-full justify-items-center gap-1 rounded-xl border border-g200 px-2.5 py-4 text-center sm:px-3 sm:py-5"
           >
             {c.mark.startsWith("/") ? (
               // a path such as "/microsoft.svg" (a file in /public) shows that image
@@ -51,7 +51,7 @@ export function Certifications() {
 export function LearningBuilding() {
   return (
     <Reveal className="rounded-2xl border border-g200 bg-linear-to-b from-g50 to-bg p-[5px] shadow-card">
-      <div className="rounded-xl border border-g200 p-5 sm:p-6">
+      <div className="rounded-xl border border-g200 p-4 sm:p-6">
         <div className="mb-4 flex items-center gap-2">
           <span aria-hidden className="size-2 rounded-full bg-emerald-500" />
           <span className="micro text-g500">Active Focus</span>
@@ -64,10 +64,10 @@ export function LearningBuilding() {
             {learningBuilding.map((item) => (
               <li
                 key={item.title}
-                className="flex flex-col gap-4 py-4 first:pt-0 last:pb-0 sm:flex-row sm:items-start"
+                className="flex flex-row items-start gap-3.5 py-4 first:pt-0 last:pb-0 sm:gap-4"
               >
                 {item.image && (
-                  <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden rounded-lg border border-g200 bg-bg sm:w-44">
+                  <div className="relative aspect-[16/10] w-24 shrink-0 overflow-hidden rounded-lg border border-g200 bg-bg sm:w-44">
                     <Image
                       src={item.image}
                       alt={item.title}

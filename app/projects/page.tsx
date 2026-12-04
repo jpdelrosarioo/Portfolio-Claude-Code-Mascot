@@ -30,11 +30,11 @@ export default function ProjectsPage() {
         </Link>
       </div>
 
-      <ul className="grid gap-4 sm:grid-cols-2">
+      <ul className="grid grid-cols-2 gap-3 sm:gap-4">
         {projects.map((p) => (
           <li
             key={p.title}
-            className="rounded-2xl border border-g200 bg-linear-to-b from-g50 to-bg p-5 shadow-card transition-[transform,box-shadow,border-color] duration-200 hover:-translate-y-0.5 hover:border-g300 hover:shadow-card-hover"
+            className="rounded-2xl border border-g200 bg-linear-to-b from-g50 to-bg p-3.5 shadow-card transition-[transform,box-shadow,border-color] duration-200 hover:-translate-y-0.5 hover:border-g300 hover:shadow-card-hover sm:p-5"
           >
             <ProjectCardContent project={p} interactive />
           </li>

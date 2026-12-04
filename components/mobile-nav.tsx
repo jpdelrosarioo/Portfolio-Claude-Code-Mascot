@@ -2,22 +2,40 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { navItems, site } from "@/data/site";
+import { nav, site } from "@/data/site";
+import { cx } from "@/lib/cx";
 import { HeartButton } from "./heart-button";
-import { Icon } from "./icons";
+import { Icon, type IconName } from "./icons";
 import { SocialIcon, socialNameFor } from "./social-icon";
-import { ThemeCycle, ThemeSwitch } from "./theme-switch";
+import { ThemeSwitch } from "./theme-switch";
 
-const textBtn =
-  "inline-flex min-h-11 items-center px-1 font-mono text-[11px] font-medium uppercase leading-none tracking-[1px] text-g500 transition-colors duration-200 hover:text-ink";
+const contentsItems = [
+  { id: "top", label: "About" },
+  { id: "newest-build", label: "Newest build" },
+  ...nav.sections,
+];
 
-/** Sticky top bar + full-screen overlay menu, below 1024px. */
+const sectionIcon: Record<string, IconName> = {
+  top: "user",
+  "newest-build": "spark",
+  experience: "briefcase",
+  stack: "layers",
+  certifications: "award",
+  "learning-building": "book",
+  organizations: "users",
+  github: "gitBranch",
+};
+
+const navLink =
+  "flex items-center gap-2.5 font-mono text-[13px] leading-[1.5] text-g500 transition-colors duration-200 hover:text-ink";
+
+/** Mobile header with a left-side drawer menu (matching the desktop sidebar) and dark mode inside the menu. */
 export function MobileNav() {
-  const [mounted, setMounted] = useState(false); // in the DOM
-  const [shown, setShown] = useState(false); // faded in
-  const menuRef = useRef<HTMLDivElement>(null);
+  const [mounted, setMounted] = useState(false);
+  const [shown, setShown] = useState(false);
   const openerRef = useRef<HTMLButtonElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
 
   const open = () => {
     setMounted(true);
@@ -26,42 +44,45 @@ export function MobileNav() {
 
   const close = useCallback(() => {
     setShown(false);
-    window.setTimeout(() => setMounted(false), 200);
-    openerRef.current?.focus();
+    setTimeout(() => {
+      setMounted(false);
+      openerRef.current?.focus();
+    }, 200);
   }, []);
 
-  // Close the menu, then open the Ask / typing-test window once the menu has faded out
-  const openAndClose = (event: string) => {
+  const openAndClose = (eventName: string) => {
     close();
-    window.setTimeout(() => window.dispatchEvent(new Event(event)), 220);
+    setTimeout(() => window.dispatchEvent(new Event(eventName)), 220);
   };
 
-  // Scroll lock + focus
+  const selectSection = (id: string) => {
+    close();
+    window.dispatchEvent(new CustomEvent("section-select", { detail: id }));
+  };
+
   useEffect(() => {
     if (!mounted) return;
     document.body.style.overflow = "hidden";
-    closeRef.current?.focus();
     return () => {
       document.body.style.overflow = "";
     };
   }, [mounted]);
 
-  // Escape closes; Tab stays inside the menu; leaving mobile width closes it
   useEffect(() => {
     if (!mounted) return;
+    closeRef.current?.focus();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") close();
       if (e.key === "Tab" && menuRef.current) {
-        const f = Array.from(menuRef.current.querySelectorAll<HTMLElement>("a, button"));
-        if (!f.length) return;
-        const first = f[0];
-        const last = f[f.length - 1];
+        const items = menuRef.current.querySelectorAll<HTMLElement>("a, button");
+        const first = items[0];
+        const last = items[items.length - 1];
         if (e.shiftKey && document.activeElement === first) {
           e.preventDefault();
-          last.focus();
+          last?.focus();
         } else if (!e.shiftKey && document.activeElement === last) {
           e.preventDefault();
-          first.focus();
+          first?.focus();
         }
       }
     };
@@ -77,93 +98,147 @@ export function MobileNav() {
 
   return (
     <>
-      <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-g200 bg-bg/90 px-4 backdrop-blur-md lg:hidden">
-        <Link href="/" className="flex h-11 items-center font-medium">
+      <header className="sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-g200 bg-bg/90 px-4 backdrop-blur-md lg:hidden">
+        <button
+          ref={openerRef}
+          type="button"
+          onClick={open}
+          aria-expanded={mounted}
+          aria-controls="mobile-menu"
+          aria-label="Open menu"
+          className="inline-flex h-9 items-center gap-2 rounded-lg border border-g200 bg-g50 px-2.5 font-mono text-[11px] font-medium uppercase leading-none tracking-[1px] text-g500 transition-colors duration-200 hover:border-g300 hover:text-ink"
+        >
+          <Icon name="panel" className="size-3.5" />
+          <span>Menu</span>
+        </button>
+        <Link href="/" className="truncate font-mono text-[14px] font-semibold text-ink">
           {site.name}
         </Link>
-        <div className="flex items-center gap-4">
-          <ThemeCycle />
-          <button
-            ref={openerRef}
-            type="button"
-            className={textBtn}
-            onClick={open}
-            aria-expanded={mounted}
-            aria-controls="mobile-menu"
-          >
-            Menu
-          </button>
-        </div>
       </header>
 
       {mounted && (
-        <div
-          ref={menuRef}
-          id="mobile-menu"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Site menu"
-          className={`fixed inset-0 z-[60] flex flex-col overflow-y-auto bg-bg px-4 pb-6 transition-opacity duration-200 lg:hidden ${
-            shown ? "opacity-100" : "opacity-0"
-          }`}
-        >
-          <div className="flex h-14 items-center justify-between border-b border-g200">
-            <Link href="/" onClick={close} className="font-medium">
-              {site.name}
-            </Link>
-            <button ref={closeRef} type="button" className={textBtn} onClick={close}>
-              Close
-            </button>
-          </div>
+        <>
+          <div
+            aria-hidden="true"
+            onPointerDown={close}
+            className={cx(
+              "fixed inset-0 z-[55] bg-ink/30 backdrop-blur-xs transition-opacity duration-200 lg:hidden",
+              shown ? "opacity-100" : "opacity-0",
+            )}
+          />
 
-          <nav aria-label="Mobile">
-            <ol className="pt-6">
-              {navItems.map((item, i) => (
-                <li key={item.id}>
-                  <Link
-                    href={`/#${item.id}`}
-                    onClick={close}
-                    style={{ animationDelay: `${50 + i * 50}ms` }}
-                    className={`flex items-baseline border-b border-g200 py-3.5 text-[1.6rem] font-medium leading-tight tracking-[-0.02em] ${
-                      shown ? "animate-[fade-up_700ms_cubic-bezier(0.16,1,0.3,1)_both]" : "opacity-0"
-                    }`}
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ol>
-          </nav>
-
-          <div className="mt-auto grid gap-5 pt-6">
-            <button type="button" onClick={() => openAndClose("open-typing")} className="micro flex items-center gap-2 py-1 text-left text-g500 transition-colors duration-200 hover:text-ink">
-              <Icon name="keyboard" className="size-3.5" /> Typing test
-            </button>
-            <ul className="-ml-1.5 flex flex-wrap items-center gap-x-1 text-g500">
-              {site.socials.map((s) => {
-                const icon = socialNameFor(s.label);
-                return (
-                  <li key={s.label}>
-                    <a
-                      href={s.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`${s.label} (opens in a new tab)`}
-                      title={s.label}
-                      className="grid h-9 min-w-9 place-items-center rounded-lg px-2 font-mono text-xs transition-[color,background-color] duration-200 hover:bg-g100 hover:text-ink"
-                    >
-                      {icon ? <SocialIcon name={icon} className="size-4" /> : s.label}
-                    </a>
-                  </li>
-                );
-              })}
-            </ul>
-            <div className="flex items-center gap-2">
-              <ThemeSwitch />
-              <HeartButton />
+          <aside
+            ref={menuRef}
+            id="mobile-menu"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Site menu"
+            className={cx(
+              "fixed inset-y-0 left-0 z-[60] flex w-[16.5rem] max-w-[82vw] flex-col overflow-y-auto border-r border-g200 bg-bg px-5 py-6 shadow-card-hover transition-transform duration-200 ease-expo lg:hidden",
+              shown ? "translate-x-0" : "-translate-x-full",
+            )}
+          >
+            <div className="flex items-center justify-between gap-2">
+              <Link
+                href="/"
+                onClick={close}
+                className="truncate font-mono text-[15px] font-semibold leading-[15px] tracking-tight text-ink"
+              >
+                {site.name}
+              </Link>
+              <button
+                ref={closeRef}
+                type="button"
+                onClick={close}
+                aria-label="Close menu"
+                className="micro inline-flex shrink-0 items-center gap-1 rounded-full border border-g200 bg-g50 px-2.5 py-1 text-g500 transition-colors hover:border-g300 hover:text-ink"
+              >
+                Close <span aria-hidden>×</span>
+              </button>
             </div>
-          </div>
-        </div>
+
+            <div className="mt-7 grid gap-5">
+              <nav aria-label="Pages">
+                <ul className="grid gap-2.5">
+                  {nav.pages.map((p) => (
+                    <li key={p.id}>
+                      <Link
+                        href={`/#${p.id}`}
+                        onClick={() => selectSection(p.id)}
+                        className={navLink}
+                      >
+                        <Icon name={p.icon} className="size-3.5" />
+                        <span>{p.label}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+
+              <nav aria-label="Sections">
+                <ul className="grid gap-2.5">
+                  {contentsItems.map((s) => (
+                    <li key={s.id}>
+                      <Link
+                        href={`/#${s.id}`}
+                        onClick={() => selectSection(s.id)}
+                        className={navLink}
+                      >
+                        <Icon name={sectionIcon[s.id] ?? "arrow"} className="size-3.5" />
+                        <span>{s.label}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            </div>
+
+            <div className="mt-auto grid gap-4 pt-6">
+              <button
+                type="button"
+                onClick={() => openAndClose("open-typing")}
+                className="flex w-fit items-center gap-2 text-[12px] leading-[18px] text-g500 transition-colors duration-200 hover:text-ink"
+              >
+                <Icon name="keyboard" className="size-3.5" />
+                <span>Typing test</span>
+              </button>
+
+              <ul className="-ml-2 flex flex-wrap items-center gap-x-1 text-g500">
+                {site.socials.map((s) => {
+                  const icon = socialNameFor(s.label);
+                  return (
+                    <li key={s.label}>
+                      <a
+                        href={s.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${s.label} (opens in a new tab)`}
+                        title={s.label}
+                        className="grid h-8 min-w-8 place-items-center rounded-lg px-1.5 font-mono text-xs transition-[color,background-color] duration-200 hover:bg-g100 hover:text-ink"
+                      >
+                        {icon ? <SocialIcon name={icon} className="size-4" /> : s.label}
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+
+              <div className="flex w-fit items-center gap-2">
+                <ThemeSwitch compact />
+                <HeartButton className="h-[30px]" />
+              </div>
+
+              <a
+                href={`mailto:${site.email}`}
+                title={site.email}
+                className="flex items-center gap-2 truncate font-mono text-[11px] leading-[18px] text-g500 transition-colors duration-200 hover:text-ink"
+              >
+                <Icon name="mail" className="size-3.5 shrink-0" />
+                <span className="truncate">{site.email}</span>
+              </a>
+            </div>
+          </aside>
+        </>
       )}
     </>
   );

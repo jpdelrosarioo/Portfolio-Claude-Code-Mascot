@@ -13,7 +13,7 @@ export function BlogList() {
   return (
     <>
       <Reveal>
-        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-3">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-3.5">
           {posts.slice(0, 3).map((p) => (
             <div
               key={p.title}
