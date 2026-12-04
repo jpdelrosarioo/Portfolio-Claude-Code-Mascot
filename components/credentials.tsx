@@ -1,67 +1,61 @@
 import Image from "next/image";
 import { Organizations, certifications, learningBuilding } from "@/data/site";
-import { MobileCardDeck } from "./mobile-card-deck";
 import { Reveal } from "./reveal";
 
 function CertCard({ c }: { c: (typeof certifications)[number] }) {
   return (
-    <div className="h-full rounded-2xl border border-g200 bg-linear-to-b from-g50 to-bg p-[5px] shadow-card transition-[translate,box-shadow] duration-[420ms] ease-expo hover:-translate-y-0.5 hover:shadow-card-hover">
-      <a
-        href={c.href}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="group grid h-full justify-items-center gap-1 rounded-xl border border-g200 px-3 py-5 text-center"
-      >
+    <a
+      href={c.href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="group flex items-center justify-between gap-4 rounded-2xl border border-white/60 bg-linear-to-b from-white/75 to-g50/90 px-4 py-3.5 shadow-[0_6px_18px_-10px_rgb(0_0_0/0.22),inset_0_1px_0_rgb(255_255_255/0.8)] transition-[transform,box-shadow,border-color] duration-300 ease-expo hover:-translate-y-0.5 hover:shadow-card-hover dark:border-g200 dark:from-g50 dark:to-bg dark:shadow-card sm:px-5 sm:py-4"
+    >
+      <div className="flex min-w-0 items-center gap-3.5 sm:gap-4">
         {c.mark.startsWith("/") ? (
-          // a path such as "/microsoft.svg" (a file in /public) shows that image
           <Image
             src={c.mark}
             alt=""
-            width={80}
-            height={80}
-            unoptimized={c.mark.endsWith(".svg")} // Next doesn't resize SVGs; they scale on their own
-            className="mb-2 size-10 rounded-lg border border-g200 bg-white object-contain p-1"
+            width={64}
+            height={64}
+            unoptimized={c.mark.endsWith(".svg")}
+            className="size-7 shrink-0 object-contain sm:size-8"
           />
         ) : (
-          // anything else, like "A", is shown as a letter
-          <span aria-hidden className="mb-2 grid size-10 place-items-center rounded-lg border border-g200 bg-bg font-pixel text-sm leading-none">
+          <span
+            aria-hidden
+            className="grid size-7 shrink-0 place-items-center rounded-lg border border-g200 bg-bg font-pixel text-xs leading-none sm:size-8"
+          >
             {c.mark}
           </span>
         )}
-        <span className="text-[13px] font-semibold leading-snug">{c.title}</span>
-        <span className="micro text-g500">{c.issuer}</span>
-        <span className="micro mt-2 inline-flex items-center gap-1.5 text-g400 transition-colors duration-200 group-hover:text-ink">
-          <span aria-hidden>‹</span> Verify <span aria-hidden>›</span>
-        </span>
-      </a>
-    </div>
+
+        <div className="min-w-0">
+          <span className="block truncate text-[14px] font-semibold leading-snug text-ink">
+            {c.title}
+          </span>
+          <span className="micro mt-0.5 block text-g500">
+            {c.year ? `${c.issuer} · ${c.year}` : c.issuer}
+          </span>
+        </div>
+      </div>
+
+      <span className="micro shrink-0 inline-flex items-center gap-1 text-g500 underline decoration-g300 underline-offset-4 transition-colors duration-200 group-hover:text-ink group-hover:decoration-ink">
+        Verify <span aria-hidden>↗</span>
+      </span>
+    </a>
   );
 }
 
-/** Three cards, each with an inset hairline frame and a logo slot. */
+/** Stacked horizontal certification cards with issuer mark and verify link. */
 export function Certifications() {
   return (
-    <>
-      <Reveal>
-        <MobileCardDeck
-          label="Certifications"
-          keys={certifications.map((c) => c.title)}
-          labels={certifications.map((c) => c.title)}
-        >
-          {certifications.map((c) => (
-            <CertCard key={c.title} c={c} />
-          ))}
-        </MobileCardDeck>
-      </Reveal>
-
-      <ul className="hidden gap-3 lg:grid lg:grid-cols-3">
-        {certifications.map((c) => (
-          <Reveal as="li" key={c.title}>
-            <CertCard c={c} />
-          </Reveal>
-        ))}
-      </ul>
-    </>
+    <ul className="flex flex-col gap-3">
+      {certifications.map((c) => (
+        <Reveal as="li" key={c.title}>
+          <CertCard c={c} />
+        </Reveal>
+      ))}
+    </ul>
   );
 }
 

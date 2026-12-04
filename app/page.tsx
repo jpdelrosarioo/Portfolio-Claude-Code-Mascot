@@ -1,6 +1,5 @@
 import { AiLogos } from "@/components/ai-logos";
 import { OrganizationsList, Certifications, LearningBuilding } from "@/components/credentials";
-import { CopyEmail } from "@/components/copy-email";
 import { EmailButton } from "@/components/email-button";
 import { NameMascot } from "@/components/name-mascot";
 import { BlogList } from "@/components/blog-list";
@@ -14,9 +13,6 @@ import { Reveal } from "@/components/reveal";
 import { Section } from "@/components/section";
 import { portraitFocus, portraitFps, portraitFrames } from "@/lib/portrait-frames";
 import { ctas, projects, site } from "@/data/site";
-
-const btnPrimary =
-  "inline-flex items-center rounded-lg bg-ink px-4 py-3 max-lg:py-4 font-mono text-[11px] font-medium uppercase leading-none tracking-[1px] text-bg transition-opacity duration-200 hover:opacity-85";
 
 export default function Home() {
   const year = new Date().getFullYear();
@@ -103,18 +99,34 @@ export default function Home() {
       </Section>
 
       {/* ───────── Contact ───────── */}
-      <Section id="contact" label="Contact" title="Let's make something good.">
-        <Reveal as="p" className="mb-6 max-w-[34rem] text-g500">
-          Have a project in mind, or just want to say hello? My inbox is open.
+      <section id="contact" aria-labelledby="contact-title" className="mt-24 scroll-mt-14 lg:scroll-mt-10">
+        <Reveal className="relative z-20 rounded-2xl border border-white/60 bg-linear-to-b from-white/80 to-g50/90 shadow-[0_8px_24px_-12px_rgb(0_0_0/0.22),inset_0_1px_0_rgb(255_255_255/0.85)] dark:border-g200 dark:from-g50 dark:to-bg dark:shadow-card">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0 rounded-2xl bg-[radial-gradient(rgb(var(--ink)/0.1)_1px,transparent_1px)] bg-[length:10px_10px]"
+          />
+          <div className="relative flex flex-col gap-5 px-6 py-7 sm:flex-row sm:items-center sm:justify-between sm:px-8 sm:py-8">
+            <div>
+              <h2
+                id="contact-title"
+                className="font-mono text-[1.4rem] font-normal leading-tight tracking-[-0.02em] text-ink sm:text-[1.7rem]"
+              >
+                Let&apos;s build something.
+              </h2>
+              <p className="mt-1.5 text-[13px] text-g500 sm:text-[14px]">
+                Open for internships and collaborations.
+              </p>
+            </div>
+
+            <EmailButton
+              email={site.email}
+              className="inline-flex shrink-0 items-center justify-center rounded-full bg-ink px-5 py-3 font-mono text-[12px] font-medium leading-none text-bg shadow-sm transition-opacity duration-200 hover:opacity-85"
+            >
+              {site.email}
+            </EmailButton>
+          </div>
         </Reveal>
-        {/* relative z-20: the email menu that can open here sits above the dotted band below the section */}
-        <Reveal className="relative z-20 flex flex-wrap items-center gap-x-6 gap-y-3">
-          <EmailButton email={site.email} className={btnPrimary}>
-            Email me
-          </EmailButton>
-          <CopyEmail email={site.email} />
-        </Reveal>
-      </Section>
+      </section>
 
       {/* ───────── Footer ───────── */}
       <footer className="mt-24 flex items-center justify-between gap-4 border-t border-g200 pb-8 pt-6">

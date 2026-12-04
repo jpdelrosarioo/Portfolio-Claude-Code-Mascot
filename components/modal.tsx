@@ -43,7 +43,7 @@ export function Modal({
     if (wasOpen.current) {
       wasOpen.current = false;
       play("close");
-      (returnFocus.current as HTMLElement | null)?.focus?.();
+      (returnFocus.current as HTMLElement | null)?.focus?.({ preventScroll: true });
     }
     setShown(false);
     const timer = window.setTimeout(() => setMounted(false), 200);
@@ -55,17 +55,26 @@ export function Modal({
     if (!mounted || !open) return;
     const raf = requestAnimationFrame(() => {
       const panel = panelRef.current;
-      (panel?.querySelector<HTMLElement>("[data-autofocus]") ?? panel?.querySelector<HTMLElement>(FOCUSABLE))?.focus();
+      (panel?.querySelector<HTMLElement>("[data-autofocus]") ?? panel?.querySelector<HTMLElement>(FOCUSABLE))?.focus({
+        preventScroll: true,
+      });
     });
     return () => cancelAnimationFrame(raf);
   }, [mounted, open]);
 
-  // Lock page scroll while visible
+  // Lock page scroll while visible without shifting the layout when the scrollbar disappears
   useEffect(() => {
     if (!mounted) return;
+    const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+    const prevOverflow = document.body.style.overflow;
+    const prevPaddingRight = document.body.style.paddingRight;
     document.body.style.overflow = "hidden";
+    if (scrollbarWidth > 0) {
+      document.body.style.paddingRight = `${scrollbarWidth}px`;
+    }
     return () => {
-      document.body.style.overflow = "";
+      document.body.style.overflow = prevOverflow;
+      document.body.style.paddingRight = prevPaddingRight;
     };
   }, [mounted]);
 

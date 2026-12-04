@@ -220,9 +220,19 @@ export const projects: Project[] = [
 ]; // EDIT
 
 /* ---------- 03 — experience ---------- */
-export const experience = [
-  { year: "2026", role: "Student", company: "LCUP" },
-  { year: "2025", role: "Community Helper", company: "Yield Guild Games"},
+export type ExperienceItem = {
+  year: string;
+  role: string;
+  company: string;
+  /** Optional one-line summary shown beneath the role. */
+  summary?: string;
+  /** Marks the current/active role with a filled timeline dot and "NOW" badge. */
+  current?: boolean;
+};
+
+export const experience: ExperienceItem[] = [
+  { year: "2026 — Present", role: "Student", company: "La Consolacion University Philippines", current: true },
+  { year: "2025", role: "Community Helper", company: "Yield Guild Games" },
   { year: "2025", role: "Junior Moderator", company: "Public AI" },
 ]; // EDIT
 
@@ -237,7 +247,15 @@ export const stack: { group: string; items: string[] }[] = [
 ]; // EDIT
 
 /* ---------- 04 — certifications ---------- */
-export const certifications = [
+export type CertificationItem = {
+  title: string;
+  issuer: string;
+  year?: string;
+  mark: string;
+  href: string;
+};
+
+export const certifications: CertificationItem[] = [
   { title: "Microsoft Access Expert", issuer: "MICROSOFT", mark: "/projects/microsoft.svg", href: "https://www.credly.com/badges/4c859430-e6de-48b8-a1db-a12f6afbf74f/public_url" },
   { title: "Excel Associate", issuer: "MICROSOFT", mark: "/projects/microsoft.svg", href: "https://www.credly.com/badges/7a8f0a99-7bb9-481e-8e02-d1edc896bc3e/public_url" },
   { title: "Foundational C# with Microsoft", issuer: "MICROSOFT", mark: "/projects/microsoft.svg", href: "https://www.freecodecamp.org/certification/jprizaldelrosario/foundational-c-sharp-with-microsoft" },

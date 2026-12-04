@@ -77,10 +77,10 @@
   --color-g800: rgb(var(--g800));
   --color-g900: rgb(var(--g900));
 
-  --font-sans: var(--font-geist), system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, Menlo, Consolas, monospace;
-  --font-pixel: var(--font-geist-mono), ui-monospace, Menlo, Consolas, monospace;
-  --font-serif: var(--font-geist), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: var(--font-ibm-plex-sans), system-ui, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, monospace;
+  --font-pixel: var(--font-ibm-plex-mono), ui-monospace, monospace;
+  --font-serif: var(--font-ibm-plex-sans), system-ui, sans-serif;
 
   --shadow-card: var(--card-shadow);
   --shadow-card-hover: var(--card-shadow-hover);
@@ -106,12 +106,31 @@
     background: rgb(var(--bg));
     color: rgb(var(--ink));
     font-family: var(--font-sans);
-    font-size: 15px;
-    line-height: 1.6;
+    font-size: 16px;
+    line-height: 1.7;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
     overflow-x: clip; /* the portrait's dust may drift past the edge of a small screen */
+  }
+  /* mono: name, headings, nav, labels, dates, buttons */
+  h1, h2, .nav a, .label, .tl-date, .btn {
+    font-family: var(--font-mono);
+  }
+  h1 {
+    font-size: clamp(32px, 5vw, 44px);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  h2 {
+    font-size: 24px;
+    font-weight: 500;
+  }
+  .label {
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgb(var(--g500));
   }
   body::after {
     content: "";

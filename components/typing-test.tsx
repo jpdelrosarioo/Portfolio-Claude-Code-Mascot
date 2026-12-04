@@ -38,7 +38,7 @@ export function TypingTest() {
     setStartedAt(null);
     setFinishedAt(null);
     setKeys({ total: 0, wrong: 0 });
-    requestAnimationFrame(() => inputRef.current?.focus());
+    requestAnimationFrame(() => inputRef.current?.focus({ preventScroll: true }));
   }, []);
 
   const close = useCallback(() => setOpen(false), []);
@@ -70,7 +70,7 @@ export function TypingTest() {
 
   useEffect(() => {
     if (open) {
-      const raf = requestAnimationFrame(() => inputRef.current?.focus());
+      const raf = requestAnimationFrame(() => inputRef.current?.focus({ preventScroll: true }));
       return () => cancelAnimationFrame(raf);
     }
   }, [open]);
@@ -169,7 +169,7 @@ export function TypingTest() {
           </div>
         </div>
       ) : (
-        <div className="relative px-1 py-5" onClick={() => inputRef.current?.focus()}>
+        <div className="relative px-1 py-5" onClick={() => inputRef.current?.focus({ preventScroll: true })}>
           <p aria-hidden className="select-none font-mono text-[15px] leading-[1.9]">
             {target.split("").map((ch, i) => {
               const typedCh = typed[i];
