@@ -5,12 +5,12 @@ import { Reveal } from "./reveal";
 /** Three cards, each with an inset hairline frame and a logo slot. */
 export function Certifications() {
   return (
-    <ul className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3">
+    <ul className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 sm:pb-0">
       {certifications.map((c) => (
         <Reveal
           as="li"
           key={c.title}
-          className="rounded-2xl border border-g200 bg-linear-to-b from-g50 to-bg p-[5px] shadow-card transition-[translate,box-shadow] duration-[420ms] ease-expo hover:-translate-y-0.5 hover:shadow-card-hover"
+          className="w-[72%] shrink-0 snap-start rounded-2xl border border-g200 bg-linear-to-b from-g50 to-bg p-[5px] shadow-card transition-[translate,box-shadow] duration-[420ms] ease-expo hover:-translate-y-0.5 hover:shadow-card-hover sm:w-auto"
         >
           <a
             href={c.href}

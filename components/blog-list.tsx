@@ -13,7 +13,7 @@ export function BlogList() {
   return (
     <>
       <Reveal>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-3.5">
+        <div className="-mx-4 flex snap-x snap-mandatory gap-3.5 overflow-x-auto px-4 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 sm:pb-0">
           {posts.slice(0, 3).map((p) => (
             <div
               key={p.title}
@@ -26,7 +26,7 @@ export function BlogList() {
                   setSelected(p);
                 }
               }}
-              className="flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-g200 bg-linear-to-b from-g50 to-bg text-left shadow-card"
+              className="flex w-[78%] shrink-0 snap-start cursor-pointer flex-col overflow-hidden rounded-2xl border border-g200 bg-linear-to-b from-g50 to-bg text-left shadow-card sm:w-auto"
             >
               <PostPhotoSwitcher
                 post={p}
