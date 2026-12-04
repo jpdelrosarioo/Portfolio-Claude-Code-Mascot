@@ -18,24 +18,38 @@ Everything you see is placeholder. All of it lives in **`data/site.ts`** — loo
 
 | To change | Do this |
 |---|---|
-| Name, email, intro, social links | `site` in `data/site.ts`. The intro is plain text mixed with `{ chip, icon }` pills. |
+| Name, email, intro, social links | `site` in `data/site.ts`. The intro is plain text mixed with `{ logos }` AI badges. |
 | **Your photo** | Drop it in `public/` (e.g. `public/me.jpg`) and set `portrait: "/me.jpg"`. Leave it empty for the placeholder silhouette. A square-ish, well-lit headshot works best. |
 | Photo style | `portraitStyle`: `"halftone-color"` (dots keep your photo's colours), `"halftone"` (black and white dots) or `"color"` (the plain photo). |
 | Photo crop | `portraitFocus: { x, y, zoom }` for the halftone styles. `x`/`y` are the centre as a fraction of the photo (0–1); raise `zoom` to crop closer to your face. The dot size and sharpening are `CELL` and `SHARPEN` at the top of `components/halftone-portrait.tsx`. |
 | **GitHub dot grid** | Set `githubUser: "your-username"`. It then shows your real contributions (refreshed daily). Empty = sample data. |
 | The wide card under the intro | `latestBuild` (same fields as a project) |
 | **Project pictures** | Put files in `public/projects/`, then on a project set `image: "/projects/logo.png"` (small square logo / app icon, replaces the letters in the icon tile) and/or `cover: "/projects/screenshot.png"` (wide screenshot across the top of the card, cropped to 16:9 from the top). Works on `projects` and on `latestBuild`. |
-| Blog rows, projects, experience, stack, certifications, recommendations, organizations | the arrays of the same names |
-| "All posts →" style links | `ctas` |
+| Blog rows, projects, experience, stack, certifications, learning & building, organizations | the arrays of the same names |
+| "All posts →" style links | `ctas` (`/blog`, `/projects`, `/experience`, `/certifications`, `/organizations`) |
 
-Design values (colors, fonts, shadows, halftone) are in `app/globals.css`. Fonts are wired in `app/layout.tsx`
-(Geist, Geist Mono, Source Serif 4 from Google Fonts; Geist Pixel is self-hosted in `app/fonts/`).
+Design values (colors, fonts, shadows, halftone) are in `app/globals.css`. Typography uses Vercel's **Geist** (Sans) and **Geist Mono** (Mono) across the entire site (`app/layout.tsx`).
+
+## Recent UI & Feature Highlights
+
+- **Sidebar & Mobile Drawer (`components/sidebar.tsx`, `components/mobile-nav.tsx`)**: Unified section order with icons (`About`, `Newest build`, `Blog`, `Projects`, `Experience`, `Stack`, `Certifications`, `Learning & Building`, `Organizations`, `GitHub`, `Contact`), `Typing test`, social icons, theme switcher, heart counter, and email. On phones/tablets (`< 1024px`), a left-side slide-out drawer mirrors the desktop sidebar (with the dark/light/system switch inside the menu).
+- **Dedicated Subpages**: `/blog` (+ `/blog/[slug]`), `/projects`, `/experience`, `/certifications`, and `/organizations` share the same page container and card styling as the main page.
+- **Stack Filter (`components/stack-card.tsx`)**: Category filter tabs (`All`, `Frontend`, `Backend`, `Databases`, `AI`, `Tools`, `IDE & Editors`) with a fixed-height grid sizer so switching tabs never shifts the page.
+- **Swipeable Mobile Decks (`components/mobile-card-deck.tsx`)**: Clean stacked, swipeable card decks for **Blog** and **Certifications** below `1024px`, keeping the 3-column grid on desktop.
+- **Newest Build & Blog Cards**: `Newest build` (`components/latest-build.module.css`) stays a horizontal rectangle on both mobile and desktop; `/blog` cards (`components/all-posts-list.tsx`) use a smooth `700ms` zoom on hover without image counter badges.
+- **Portaled Modals (`components/modal.tsx`, `components/blog-post-modal.tsx`)**: Modals portal into `document.body` above the mobile header and include explicit **Close ×** buttons.
 
 ## Keyboard
 
 - `Alt + K` (or `Ctrl/⌘ + K`): one box for everything. Type a question and press Enter to **ask the AI about you**, or pick a section, your email, the typing test or a theme from the list.
 - `Alt + J`: a short **typing test** (speed, accuracy, your best score is remembered).
-- The speaker button in the sidebar turns soft **UI sounds** on/off (off by default, remembered).
+
+## Global Heart Counter (`components/heart-button.tsx`, `app/api/hearts/route.ts`)
+
+A TikTok-style heart button sits next to the theme switch in both the desktop sidebar and mobile drawer:
+- Supports single tap, double-tap, rapid mass-taps, and press-and-hold continuous hearts with floating heart particles and `K`/`M` formatting.
+- Batches rapid taps into `POST /api/hearts` (and flushes on page hide via `navigator.sendBeacon`).
+- Persists globally via Upstash Redis / Vercel KV when `UPSTASH_REDIS_REST_URL` + `UPSTASH_REDIS_REST_TOKEN` (or `KV_REST_API_URL` + `KV_REST_API_TOKEN`) are set in environment variables, with a local `.hearts.json` fallback during development.
 
 ## The mascot: moods, language understanding and moving around
 
@@ -86,8 +100,8 @@ Needs a server: it does not work with `output: "export"` (fully static hosting).
 ## Structure
 
 ```
-app/            layout, page, global styles, favicon, fonts
-components/     sidebar, mobile-nav, command-menu, halftone-portrait, project-deck, theme switch, sections…
+app/            layout, page, global styles, subpages (/blog, /projects, /experience, /certifications, /organizations), api/
+components/     sidebar, mobile-nav, mobile-card-deck, heart-button, stack-card, project-deck, theme-switch, sections…
 data/site.ts    all the content
 lib/            small helpers
 legacy-static/  the first plain HTML/CSS/JS version (reference only — safe to delete)
@@ -95,5 +109,5 @@ legacy-static/  the first plain HTML/CSS/JS version (reference only — safe to 
 
 ## Deploy
 
-Push to GitHub and import the repo on [Vercel](https://vercel.com) — no configuration needed.
-For any static host, add `output: "export"` to `next.config.ts` and run `npm run build` (output goes to `out/`).
+Push to GitHub and import the repo on [Vercel](https://vercel.com) — add `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` (or connect **Upstash for Redis** via Vercel Storage for `KV_REST_API_URL` / `KV_REST_API_TOKEN`) to enable the global heart counter, and optionally `GROQ_API_KEY` for AI features.
+For any static host (without API routes), add `output: "export"` to `next.config.ts` and run `npm run build` (output goes to `out/`).
