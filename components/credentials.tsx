@@ -1,48 +1,65 @@
 import Image from "next/image";
 import { Organizations, certifications, learningBuilding } from "@/data/site";
+import { MobileCardDeck } from "./mobile-card-deck";
 import { Reveal } from "./reveal";
+
+function CertCard({ c }: { c: (typeof certifications)[number] }) {
+  return (
+    <div className="h-full rounded-2xl border border-g200 bg-linear-to-b from-g50 to-bg p-[5px] shadow-card transition-[translate,box-shadow] duration-[420ms] ease-expo hover:-translate-y-0.5 hover:shadow-card-hover">
+      <a
+        href={c.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="group grid h-full justify-items-center gap-1 rounded-xl border border-g200 px-3 py-5 text-center"
+      >
+        {c.mark.startsWith("/") ? (
+          // a path such as "/microsoft.svg" (a file in /public) shows that image
+          <Image
+            src={c.mark}
+            alt=""
+            width={80}
+            height={80}
+            unoptimized={c.mark.endsWith(".svg")} // Next doesn't resize SVGs; they scale on their own
+            className="mb-2 size-10 rounded-lg border border-g200 bg-white object-contain p-1"
+          />
+        ) : (
+          // anything else, like "A", is shown as a letter
+          <span aria-hidden className="mb-2 grid size-10 place-items-center rounded-lg border border-g200 bg-bg font-pixel text-sm leading-none">
+            {c.mark}
+          </span>
+        )}
+        <span className="text-[13px] font-semibold leading-snug">{c.title}</span>
+        <span className="micro text-g500">{c.issuer}</span>
+        <span className="micro mt-2 inline-flex items-center gap-1.5 text-g400 transition-colors duration-200 group-hover:text-ink">
+          <span aria-hidden>‹</span> Verify <span aria-hidden>›</span>
+        </span>
+      </a>
+    </div>
+  );
+}
 
 /** Three cards, each with an inset hairline frame and a logo slot. */
 export function Certifications() {
   return (
-    <ul className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 sm:pb-0">
-      {certifications.map((c) => (
-        <Reveal
-          as="li"
-          key={c.title}
-          className="w-[72%] shrink-0 snap-start rounded-2xl border border-g200 bg-linear-to-b from-g50 to-bg p-[5px] shadow-card transition-[translate,box-shadow] duration-[420ms] ease-expo hover:-translate-y-0.5 hover:shadow-card-hover sm:w-auto"
-        >
-          <a
-            href={c.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group grid h-full justify-items-center gap-1 rounded-xl border border-g200 px-2.5 py-4 text-center sm:px-3 sm:py-5"
-          >
-            {c.mark.startsWith("/") ? (
-              // a path such as "/microsoft.svg" (a file in /public) shows that image
-              <Image
-                src={c.mark}
-                alt=""
-                width={80}
-                height={80}
-                unoptimized={c.mark.endsWith(".svg")} // Next doesn't resize SVGs; they scale on their own
-                className="mb-2 size-10 rounded-lg border border-g200 bg-white object-contain p-1"
-              />
-            ) : (
-              // anything else, like "A", is shown as a letter
-              <span aria-hidden className="mb-2 grid size-10 place-items-center rounded-lg border border-g200 bg-bg font-pixel text-sm leading-none">
-                {c.mark}
-              </span>
-            )}
-            <span className="text-[13px] font-semibold leading-snug">{c.title}</span>
-            <span className="micro text-g500">{c.issuer}</span>
-            <span className="micro mt-2 inline-flex items-center gap-1.5 text-g400 transition-colors duration-200 group-hover:text-ink">
-              <span aria-hidden>‹</span> Verify <span aria-hidden>›</span>
-            </span>
-          </a>
-        </Reveal>
-      ))}
-    </ul>
+    <>
+      <Reveal>
+        <MobileCardDeck
+          items={certifications}
+          label="Certifications"
+          getKey={(c) => c.title}
+          getLabel={(c) => c.title}
+          renderItem={(c) => <CertCard c={c} />}
+        />
+      </Reveal>
+
+      <ul className="hidden gap-3 sm:grid sm:grid-cols-3">
+        {certifications.map((c) => (
+          <Reveal as="li" key={c.title}>
+            <CertCard c={c} />
+          </Reveal>
+        ))}
+      </ul>
+    </>
   );
 }
 
