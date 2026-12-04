@@ -60,7 +60,7 @@ export function Stack() {
 
   return (
     <div id="stack" className="mt-14 scroll-mt-14 lg:scroll-mt-10">
-      <Reveal as="h3" className="micro mb-4 text-g500">
+      <Reveal as="h3" className="mb-6 font-pixel text-[13px] font-medium leading-none text-g500">
         Stack
       </Reveal>
       <dl className="border-t border-g200">
