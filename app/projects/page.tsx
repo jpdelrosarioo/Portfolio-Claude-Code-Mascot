@@ -13,7 +13,7 @@ export default function ProjectsPage() {
     <div className="mx-auto max-w-[44rem] px-4 pb-20 pt-12 lg:max-w-[45rem] lg:px-6 lg:pt-24">
       <div className="mb-8 flex items-baseline justify-between gap-4">
         <div>
-          <p className="font-pixel text-[13px] leading-none text-g500">02 — projects</p>
+          <p className="font-pixel text-[13px] leading-none text-g500">Projects</p>
           <h1 className="mt-3 text-[1.75rem] font-semibold leading-tight tracking-[-0.02em] text-ink">
             All projects
           </h1>

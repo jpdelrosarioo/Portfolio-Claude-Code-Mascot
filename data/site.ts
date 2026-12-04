@@ -277,7 +277,7 @@ export const ctas = {
   projects: "/projects",
   experience: "/experience",
   certifications: "/certifications",
-  organizations: "organizations",
+  organizations: "/organizations",
 };
 
 /* ---------- "Ask anything" (AI chat) ---------- */

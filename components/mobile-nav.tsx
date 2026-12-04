@@ -11,27 +11,29 @@ import { Icon, type IconName } from "./icons";
 import { SocialIcon, socialNameFor } from "./social-icon";
 import { ThemeSwitch } from "./theme-switch";
 
-const contentsItems = [
-  { id: "top", label: "About" },
-  { id: "newest-build", label: "Newest build" },
+const contentsItems: { id: string; label: string; icon?: IconName }[] = [
+  { id: "top", label: "About", icon: "user" },
+  { id: "newest-build", label: "Newest build", icon: "spark" },
+  ...nav.pages.filter((p) => p.id !== "contact"),
   ...nav.sections,
+  ...nav.pages.filter((p) => p.id === "contact"),
 ];
 
 const sectionIcon: Record<string, IconName> = {
   top: "user",
   "newest-build": "spark",
+  blog: "blog",
+  projects: "projects",
   experience: "briefcase",
   stack: "layers",
   certifications: "award",
   "learning-building": "book",
   organizations: "users",
   github: "gitBranch",
+  contact: "mail",
 };
 
-const ids = [
-  ...contentsItems.map((i) => i.id),
-  ...nav.pages.map((p) => p.id),
-];
+const ids = contentsItems.map((i) => i.id);
 
 const navLink =
   "flex items-center gap-2.5 font-mono text-[13px] leading-[1.5] text-g500 transition-colors duration-200 hover:text-ink aria-[current=true]:text-ink";
@@ -45,6 +47,7 @@ export function MobileNav() {
     if (pathname.startsWith("/projects")) return id === "projects" ? ("true" as const) : undefined;
     if (pathname.startsWith("/experience")) return id === "experience" ? ("true" as const) : undefined;
     if (pathname.startsWith("/certifications")) return id === "certifications" ? ("true" as const) : undefined;
+    if (pathname.startsWith("/organizations")) return id === "organizations" ? ("true" as const) : undefined;
     return active === id ? ("true" as const) : undefined;
   };
   const [mounted, setMounted] = useState(false);
@@ -173,43 +176,23 @@ export function MobileNav() {
               </button>
             </div>
 
-            <div className="mt-7 grid gap-5">
-              <nav aria-label="Pages">
-                <ul className="grid gap-2.5">
-                  {nav.pages.map((p) => (
-                    <li key={p.id}>
-                      <Link
-                        href={`/#${p.id}`}
-                        aria-current={current(p.id)}
-                        onClick={() => selectSection(p.id)}
-                        className={navLink}
-                      >
-                        <Icon name={p.icon} className="size-3.5" />
-                        <span>{p.label}</span>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </nav>
-
-              <nav aria-label="Sections">
-                <ul className="grid gap-2.5">
-                  {contentsItems.map((s) => (
-                    <li key={s.id}>
-                      <Link
-                        href={`/#${s.id}`}
-                        aria-current={current(s.id)}
-                        onClick={() => selectSection(s.id)}
-                        className={navLink}
-                      >
-                        <Icon name={sectionIcon[s.id] ?? "arrow"} className="size-3.5" />
-                        <span>{s.label}</span>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </nav>
-            </div>
+            <nav aria-label="Sections" className="mt-7">
+              <ul className="grid gap-2.5">
+                {contentsItems.map((s) => (
+                  <li key={s.id}>
+                    <Link
+                      href={`/#${s.id}`}
+                      aria-current={current(s.id)}
+                      onClick={() => selectSection(s.id)}
+                      className={navLink}
+                    >
+                      <Icon name={s.icon ?? sectionIcon[s.id] ?? "arrow"} className="size-3.5" />
+                      <span>{s.label}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
 
             <div className="mt-auto grid gap-4 pt-6">
               <button

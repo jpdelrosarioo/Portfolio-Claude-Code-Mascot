@@ -90,6 +90,9 @@ export function Sidebar() {
     if (pathname.startsWith("/certifications")) {
       return id === "certifications" ? ("true" as const) : undefined;
     }
+    if (pathname.startsWith("/organizations")) {
+      return id === "organizations" ? ("true" as const) : undefined;
+    }
     return active === id ? ("true" as const) : undefined;
   };
 
