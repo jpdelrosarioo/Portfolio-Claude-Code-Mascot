@@ -52,7 +52,7 @@ export function Certifications() {
         />
       </Reveal>
 
-      <ul className="hidden gap-3 sm:grid sm:grid-cols-3">
+      <ul className="hidden gap-3 lg:grid lg:grid-cols-3">
         {certifications.map((c) => (
           <Reveal as="li" key={c.title}>
             <CertCard c={c} />

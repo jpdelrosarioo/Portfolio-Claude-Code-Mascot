@@ -61,7 +61,7 @@ export function MobileCardDeck<T>({
   };
 
   return (
-    <div className="sm:hidden">
+    <div className="lg:hidden">
       <div
         role="group"
         aria-roledescription="carousel"

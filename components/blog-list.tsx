@@ -63,7 +63,7 @@ export function BlogList() {
           renderItem={(p) => renderCard(p)}
         />
 
-        <div className="hidden gap-3.5 sm:grid sm:grid-cols-3">
+        <div className="hidden gap-3.5 lg:grid lg:grid-cols-3">
           {items.map((p) => renderCard(p))}
         </div>
       </Reveal>
