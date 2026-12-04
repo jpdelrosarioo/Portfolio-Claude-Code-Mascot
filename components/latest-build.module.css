@@ -586,15 +586,23 @@
 
 @media (max-width: 639px) {
   .card {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr) 124px;
     gap: 10px;
+    padding: 12px 14px;
+  }
+  .title {
+    font-size: 16px;
+  }
+  .desc {
+    font-size: 12px;
+    line-height: 1.45;
   }
   .stageWrap {
-    width: 190px;
-    height: 136px;
+    width: 124px;
+    height: 92px;
   }
   .stage {
-    transform: translate(-50%, -50%) scale(0.5);
+    transform: translate(-50%, -50%) scale(0.33);
   }
 }
 
