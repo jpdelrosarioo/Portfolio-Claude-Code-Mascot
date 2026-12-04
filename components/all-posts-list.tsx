@@ -68,13 +68,13 @@ export function AllPostsList() {
                   router.push(href);
                 }
               }}
-              className="group flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-g200 bg-linear-to-b from-g50 to-bg text-left shadow-card transition-[scale,transform,box-shadow,border-color] duration-700 ease-out hover:scale-[1.015] hover:border-g300 hover:shadow-card-hover sm:flex-row"
+              className="group flex cursor-pointer flex-row overflow-hidden rounded-2xl border border-g200 bg-linear-to-b from-g50 to-bg text-left shadow-card transition-[scale,transform,box-shadow,border-color] duration-700 ease-out hover:scale-[1.015] hover:border-g300 hover:shadow-card-hover"
             >
               <PostPhotoSwitcher
                 post={p}
                 compact
-                sizes="(min-width: 640px) 208px, 100vw"
-                className="aspect-[16/10] w-full shrink-0 border-b border-g200/80 sm:w-52 sm:border-b-0 sm:border-r"
+                sizes="(min-width: 640px) 208px, 128px"
+                className="aspect-[16/10] w-32 shrink-0 border-r border-g200/80 sm:w-52"
                 imageClassName="transition-[scale,transform] duration-700 ease-out group-hover:scale-[1.03]"
               />
 

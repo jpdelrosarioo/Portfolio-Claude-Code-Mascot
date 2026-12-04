@@ -26,18 +26,18 @@ export default function Home() {
     <div className="mx-auto max-w-[44rem] px-4 pt-12 lg:max-w-[45rem] lg:px-6 lg:pt-24">
       {/* ───────── Hero ───────── */}
       <header id="top" className="relative isolate scroll-mt-14">
-        <div className="grid items-start gap-8 sm:grid-cols-[18rem_1fr] sm:gap-9">
-          <Reveal className="mx-auto w-full max-w-[18rem] sm:mx-0">
+        <div className="grid grid-cols-[7.5rem_1fr] items-start gap-4 sm:grid-cols-[18rem_1fr] sm:gap-9">
+          <Reveal className="w-[7.5rem] sm:mx-0 sm:w-full sm:max-w-[18rem]">
             <Portrait src={site.portrait || undefined} srcDark={site.portraitDark || undefined} frames={portraitFrames()} fps={portraitFps()} alt={`Portrait of ${site.name}`} style={site.portraitStyle} focus={portraitFocus()} />
           </Reveal>
 
-          <div>
+          <div className="min-w-0">
             {/* relative z-30: the mascot's speech bubble opens over the intro text below */}
             <Reveal className="relative z-30">
-              <NameMascot name={site.name} className="whitespace-nowrap font-pixel text-[clamp(1.5rem,6.2vw,1.95rem)] leading-none" />
+              <NameMascot name={site.name} className="whitespace-nowrap font-pixel text-[clamp(1.05rem,4.5vw,1.95rem)] leading-none" />
             </Reveal>
 
-            <Reveal as="p" className="mt-6 text-[15px] leading-[2.15]">
+            <Reveal as="p" className="mt-3 text-[13px] leading-[1.85] sm:mt-6 sm:text-[15px] sm:leading-[2.15]">
               {site.intro.map((seg, i) =>
                 "chip" in seg ? (
                   <span

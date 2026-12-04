@@ -1,9 +1,11 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { nav, site } from "@/data/site";
 import { cx } from "@/lib/cx";
+import { useActiveSection } from "@/lib/use-active-section";
 import { HeartButton } from "./heart-button";
 import { Icon, type IconName } from "./icons";
 import { SocialIcon, socialNameFor } from "./social-icon";
@@ -26,11 +28,25 @@ const sectionIcon: Record<string, IconName> = {
   github: "gitBranch",
 };
 
+const ids = [
+  ...contentsItems.map((i) => i.id),
+  ...nav.pages.map((p) => p.id),
+];
+
 const navLink =
-  "flex items-center gap-2.5 font-mono text-[13px] leading-[1.5] text-g500 transition-colors duration-200 hover:text-ink";
+  "flex items-center gap-2.5 font-mono text-[13px] leading-[1.5] text-g500 transition-colors duration-200 hover:text-ink aria-[current=true]:text-ink";
 
 /** Mobile header with a left-side drawer menu (matching the desktop sidebar) and dark mode inside the menu. */
 export function MobileNav() {
+  const pathname = usePathname();
+  const active = useActiveSection(ids);
+  const current = (id: string) => {
+    if (pathname.startsWith("/blog")) return id === "blog" ? ("true" as const) : undefined;
+    if (pathname.startsWith("/projects")) return id === "projects" ? ("true" as const) : undefined;
+    if (pathname.startsWith("/experience")) return id === "experience" ? ("true" as const) : undefined;
+    if (pathname.startsWith("/certifications")) return id === "certifications" ? ("true" as const) : undefined;
+    return active === id ? ("true" as const) : undefined;
+  };
   const [mounted, setMounted] = useState(false);
   const [shown, setShown] = useState(false);
   const openerRef = useRef<HTMLButtonElement>(null);
@@ -164,6 +180,7 @@ export function MobileNav() {
                     <li key={p.id}>
                       <Link
                         href={`/#${p.id}`}
+                        aria-current={current(p.id)}
                         onClick={() => selectSection(p.id)}
                         className={navLink}
                       >
@@ -181,6 +198,7 @@ export function MobileNav() {
                     <li key={s.id}>
                       <Link
                         href={`/#${s.id}`}
+                        aria-current={current(s.id)}
                         onClick={() => selectSection(s.id)}
                         className={navLink}
                       >

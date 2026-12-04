@@ -10,11 +10,11 @@ export function Experience() {
         <Reveal
           as="li"
           key={`${x.year}-${i}`}
-          className="grid grid-cols-[3rem_1fr] items-baseline gap-x-4 gap-y-0.5 border-b border-g200 py-3 sm:grid-cols-[4rem_1fr_auto]"
+          className="grid grid-cols-[2.75rem_1fr_auto] items-baseline gap-x-3 border-b border-g200 py-3 sm:grid-cols-[4rem_1fr_auto] sm:gap-x-4"
         >
           <span className="micro text-g500">{x.year}</span>
-          <span className="text-[14px] font-medium">{x.role}</span>
-          <span className="col-start-2 text-[13px] text-g500 sm:col-start-auto sm:text-right">{x.company}</span>
+          <span className="text-[13px] font-medium sm:text-[14px]">{x.role}</span>
+          <span className="text-right text-[12px] text-g500 sm:text-[13px]">{x.company}</span>
         </Reveal>
       ))}
     </ol>
